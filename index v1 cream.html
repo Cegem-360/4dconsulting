@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>4D Consulting — Bridging DeepTech with DeepBusiness™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:      oklch(0.972 0.012 85);
+    --cream-2:    oklch(0.945 0.016 82);
+    --cream-3:    oklch(0.905 0.020 80);
+    --ink:        oklch(0.20 0.015 55);
+    --ink-soft:   oklch(0.34 0.012 55);
+    --muted:      oklch(0.52 0.010 60);
+    --rule:       oklch(0.82 0.014 75);
+    --bronze:     oklch(0.55 0.108 55);
+    --bronze-deep:oklch(0.42 0.090 50);
+    --ink-deep:   oklch(0.16 0.015 55);
+
+    --serif: "Instrument Serif", "Source Serif 4", Georgia, serif;
+    --sans:  "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --maxw: 1240px;
+    --gut: clamp(20px, 4vw, 56px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in oklab, var(--cream) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto;
+    padding: 14px var(--gut);
+    display:flex; align-items:center; justify-content:space-between;
+    gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px;letter-spacing:.01em}
+  .brand .mark{
+    width:30px;height:30px;border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, oklch(0.78 0.13 70), var(--bronze) 60%, var(--bronze-deep));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bronze) 60%, black 20%);
+    position:relative;
+  }
+  .brand .mark::after{
+    content:"4D"; position:absolute; inset:0;
+    display:grid; place-items:center;
+    font-family:var(--serif); font-style:italic;
+    font-size:13px; color:oklch(0.98 0.02 80);
+    text-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  .nav ul a{font-size:14.5px;color:var(--ink-soft);transition:color .15s}
+  .nav ul a:hover{color:var(--ink)}
+  .nav .cta{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 16px;border-radius:999px;
+    background:var(--ink); color:var(--cream);
+    font-size:14px;font-weight:500;
+    transition: transform .15s, background .15s;
+  }
+  .nav .cta:hover{background:var(--ink-deep); transform:translateY(-1px)}
+  .nav .cta .dot{width:7px;height:7px;border-radius:50%;background:var(--bronze)}
+  @media (max-width: 820px){
+    .nav ul{display:none}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: clamp(48px, 9vw, 110px) 0 clamp(40px, 7vw, 90px);
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:auto -10% -40% auto;
+    width:60vw; height:60vw; max-width:900px; max-height:900px;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--bronze) 14%, transparent), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--bronze-deep);
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:24px; height:1px; background:var(--bronze);
+  }
+  h1.display{
+    font-family:var(--serif); font-weight:400;
+    font-size: clamp(48px, 8.4vw, 124px);
+    line-height: 0.96; letter-spacing:-0.015em;
+    margin: 18px 0 22px;
+    color:var(--ink-deep);
+    text-wrap: balance;
+  }
+  h1.display em{font-style:italic; color:var(--bronze-deep)}
+  .hero p.lede{
+    font-size: clamp(18px, 1.7vw, 22px);
+    line-height:1.45; max-width:62ch;
+    color:var(--ink-soft);
+    margin: 0 0 32px;
+    text-wrap:pretty;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 4vw, 64px);
+    align-items:end;
+  }
+  @media (max-width: 900px){.hero-grid{grid-template-columns:1fr}}
+  .hero-meta{
+    border-top:1px solid var(--rule); padding-top:20px;
+    display:grid; grid-template-columns:1fr 1fr; gap:20px 28px;
+  }
+  .hero-meta div span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+  .hero-meta div p{margin:0;font-size:15.5px;color:var(--ink)}
+  .btn-row{display:flex; flex-wrap:wrap; gap:14px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 22px; border-radius:999px;
+    font-size:15px; font-weight:500;
+    transition: transform .15s, background .15s, color .15s;
+  }
+  .btn-primary{background:var(--ink); color:var(--cream)}
+  .btn-primary:hover{background:var(--ink-deep); transform:translateY(-1px)}
+  .btn-ghost{
+    background:transparent; color:var(--ink);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .btn-ghost:hover{box-shadow: inset 0 0 0 1px var(--ink); transform:translateY(-1px)}
+  .btn .arrow{font-family:var(--serif);font-size:18px;line-height:1}
+
+  /* ---------- LOGO STRIP ---------- */
+  .logos{
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding: 28px 0;
+    background: var(--cream-2);
+  }
+  .logos-inner{
+    display:flex; align-items:center; gap:36px; flex-wrap:wrap;
+  }
+  .logos-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--muted);
+    flex:0 0 auto; max-width:240px;
+  }
+  .logo-row{
+    display:flex; gap:36px; flex-wrap:wrap; align-items:center; flex:1;
+  }
+  .logo-chip{
+    font-family:var(--serif); font-size:20px; color:var(--ink-soft);
+    letter-spacing:.01em; opacity:.7;
+    font-style:italic;
+  }
+
+  /* ---------- SECTION TOOLS ---------- */
+  section{padding: clamp(64px, 9vw, 120px) 0; position:relative}
+  .section-head{
+    display:grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 4vw, 64px);
+    margin-bottom: clamp(40px, 6vw, 72px); align-items:start;
+  }
+  @media (max-width: 800px){.section-head{grid-template-columns:1fr}}
+  .section-head .label{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--bronze-deep);
+    display:flex; align-items:center; gap:12px;
+  }
+  .section-head .label .num{
+    font-family:var(--serif); font-style:italic; font-size:28px;
+    color:var(--ink); letter-spacing:0; text-transform:none;
+  }
+  h2.title{
+    font-family:var(--serif); font-weight:400;
+    font-size: clamp(36px, 5.4vw, 72px);
+    line-height: 1.02; letter-spacing:-0.012em;
+    margin:0; color:var(--ink-deep);
+    text-wrap:balance;
+  }
+  h2.title em{font-style:italic; color:var(--bronze-deep)}
+  .section-head p{
+    font-size: clamp(16px, 1.3vw, 19px);
+    color:var(--ink-soft); margin: 18px 0 0; max-width: 60ch;
+    text-wrap:pretty;
+  }
+
+  /* ---------- IMAGE PLACEHOLDERS ---------- */
+  .photo{
+    position:relative; overflow:hidden; border-radius:6px;
+    background:
+      repeating-linear-gradient(135deg,
+        var(--cream-2) 0 14px,
+        var(--cream-3) 14px 28px);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    aspect-ratio: 4/5;
+  }
+  .photo.wide{aspect-ratio: 16/10}
+  .photo.square{aspect-ratio: 1/1}
+  .photo .tag{
+    position:absolute; left:14px; bottom:14px;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--ink-soft);
+    background:var(--cream); padding:6px 10px; border-radius:4px;
+    box-shadow: 0 1px 0 var(--rule);
+  }
+  .photo .corner{
+    position:absolute; top:14px; right:14px;
+    font-family:var(--mono); font-size:10px; color:var(--muted);
+    letter-spacing:.1em;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 5fr 6fr; gap: clamp(28px, 5vw, 72px);
+    align-items:center;
+  }
+  @media (max-width: 900px){.about-grid{grid-template-columns:1fr}}
+  .about-grid .photo{aspect-ratio: 4/5}
+  .about-body h3{
+    font-family:var(--serif); font-weight:400;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height:1.08; margin:0 0 18px; letter-spacing:-0.008em;
+    text-wrap:balance;
+  }
+  .about-body .led-by{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--bronze-deep);
+    margin-bottom:14px; display:inline-flex; align-items:center; gap:10px;
+  }
+  .about-body .led-by::before{content:""; width:18px; height:1px; background:var(--bronze)}
+  .about-body p{color:var(--ink-soft); font-size:16.5px; margin:0 0 14px; max-width:60ch}
+  .creds{
+    margin-top:26px; display:grid; grid-template-columns: repeat(2, 1fr); gap:14px 24px;
+  }
+  .creds li{
+    list-style:none;
+    font-size:14.5px; color:var(--ink);
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .creds li::before{
+    content:""; flex:0 0 auto; width:6px; height:6px; border-radius:50%;
+    background:var(--bronze); transform:translateY(-2px);
+  }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    background:var(--ink-deep); color:var(--cream);
+    padding: clamp(56px, 8vw, 96px) 0;
+  }
+  .stats .wrap{max-width:var(--maxw)}
+  .stats-head{
+    display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:24px;
+    margin-bottom: clamp(40px, 6vw, 64px);
+  }
+  .stats-head .eyebrow{color: color-mix(in oklab, var(--bronze) 60%, white 30%)}
+  .stats-head .eyebrow::before{background:color-mix(in oklab, var(--bronze) 60%, white 30%)}
+  .stats-head h2{
+    font-family:var(--serif); font-weight:400;
+    font-size: clamp(32px, 4.4vw, 56px);
+    line-height:1.05; margin:14px 0 0; max-width:18ch;
+    color:var(--cream); text-wrap:balance;
+  }
+  .stats-head h2 em{color:color-mix(in oklab, var(--bronze) 70%, white 30%); font-style:italic}
+  .stats-grid{
+    display:grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: color-mix(in oklab, var(--cream) 12%, transparent);
+    border-radius:6px; overflow:hidden;
+  }
+  @media (max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat{
+    background:var(--ink-deep);
+    padding: 26px 22px;
+    display:flex; flex-direction:column; gap:8px;
+    min-height:180px;
+  }
+  .stat .num{
+    font-family:var(--serif); font-weight:400;
+    font-size: clamp(40px, 4.6vw, 64px); line-height:1;
+    color:var(--cream); letter-spacing:-0.01em;
+  }
+  .stat .num small{
+    font-size: 0.45em; color: color-mix(in oklab, var(--bronze) 60%, white 30%);
+    font-style:italic; margin-left:2px;
+  }
+  .stat .lab{
+    font-size:13.5px; color: color-mix(in oklab, var(--cream) 70%, transparent);
+    line-height:1.4; margin-top:auto;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-intro{
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:end;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  @media (max-width:800px){.services-intro{grid-template-columns:1fr}}
+
+  .service{
+    display:grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 64px);
+    padding: clamp(40px, 6vw, 72px) 0;
+    border-top: 1px solid var(--rule);
+    align-items:center;
+  }
+  .service:last-of-type{border-bottom:1px solid var(--rule)}
+  .service.reverse{grid-template-columns: 7fr 5fr}
+  .service.reverse .svc-media{order:2}
+  .service.reverse .svc-body{order:1}
+  @media (max-width:900px){
+    .service, .service.reverse{grid-template-columns:1fr}
+    .service.reverse .svc-media{order:0}
+    .service.reverse .svc-body{order:0}
+  }
+  .svc-media .photo{aspect-ratio: 4/3}
+  .svc-num{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--bronze-deep);
+    margin-bottom:14px; display:flex; align-items:center; gap:12px;
+  }
+  .svc-num .roman{
+    font-family:var(--serif); font-style:italic; font-size:28px;
+    color:var(--ink); letter-spacing:0; text-transform:none;
+  }
+  .svc-body h3{
+    font-family:var(--serif); font-weight:400;
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height:1.04; letter-spacing:-0.01em;
+    margin:0 0 16px; text-wrap:balance;
+  }
+  .svc-body > p{
+    color:var(--ink-soft); font-size:17px; max-width: 58ch; margin:0 0 22px;
+    text-wrap:pretty;
+  }
+  .svc-features{
+    display:grid; grid-template-columns:1fr 1fr; gap: 22px 28px;
+    margin: 24px 0 26px;
+    border-top:1px solid var(--rule); padding-top:24px;
+  }
+  @media (max-width:600px){.svc-features{grid-template-columns:1fr}}
+  .svc-features h4{
+    font-family:var(--sans); font-weight:600; font-size:14px;
+    margin:0 0 6px; color:var(--ink);
+  }
+  .svc-features p{margin:0; color:var(--ink-soft); font-size:14.5px; line-height:1.5}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--cream-2); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+  .t-scroll{
+    display:grid; grid-auto-flow:column; grid-auto-columns: min(420px, 88vw);
+    gap:20px; overflow-x:auto; scroll-snap-type: x mandatory;
+    padding: 4px 0 28px; margin: 0 calc(-1 * var(--gut)); padding-left:var(--gut); padding-right:var(--gut);
+    scrollbar-width:thin;
+  }
+  .t-scroll::-webkit-scrollbar{height:8px}
+  .t-scroll::-webkit-scrollbar-thumb{background:var(--cream-3);border-radius:4px}
+  .t-card{
+    scroll-snap-align:start;
+    background:var(--cream); border:1px solid var(--rule); border-radius:8px;
+    padding: 26px 24px; display:flex; flex-direction:column; gap:18px;
+    min-height: 340px;
+  }
+  .t-card .quote{
+    font-family:var(--serif); font-size:21px; line-height:1.32;
+    color:var(--ink); margin:0; text-wrap:pretty;
+  }
+  .t-card .quote::before{content:"“"; font-family:var(--serif); font-style:italic; color:var(--bronze); margin-right:2px}
+  .t-card .who{
+    margin-top:auto; display:flex; align-items:center; gap:14px;
+    border-top:1px solid var(--rule); padding-top:16px;
+  }
+  .t-card .avatar{
+    width:44px; height:44px; border-radius:50%; flex:0 0 auto;
+    background: linear-gradient(135deg, var(--cream-3), var(--cream-2));
+    box-shadow: inset 0 0 0 1px var(--rule);
+    display:grid; place-items:center;
+    font-family:var(--serif); font-size:18px; color:var(--ink-soft);
+  }
+  .t-card .who p{margin:0; font-size:14px; line-height:1.4}
+  .t-card .who p strong{font-weight:600; color:var(--ink)}
+  .t-card .who p span{color:var(--muted); font-size:13px}
+
+  /* ---------- BOOK ---------- */
+  .book{
+    padding: clamp(72px, 10vw, 130px) 0;
+  }
+  .book-grid{
+    display:grid; grid-template-columns: 1.1fr 1fr;
+    gap: clamp(32px, 6vw, 80px); align-items:center;
+  }
+  @media (max-width:900px){.book-grid{grid-template-columns:1fr}}
+  .book h2{
+    font-family:var(--serif); font-weight:400;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height:1.0; letter-spacing:-0.015em; margin:14px 0 22px;
+    text-wrap:balance;
+  }
+  .book h2 em{font-style:italic; color:var(--bronze-deep)}
+  .book p{color:var(--ink-soft); font-size:18px; max-width:54ch; margin:0 0 26px}
+  .book .photo{aspect-ratio: 4/5}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink-deep); color:color-mix(in oklab, var(--cream) 85%, transparent);
+    padding: clamp(56px, 7vw, 88px) 0 28px;
+  }
+  .ft-top{
+    display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap:36px;
+    padding-bottom: 40px; border-bottom: 1px solid color-mix(in oklab, var(--cream) 14%, transparent);
+  }
+  @media (max-width:800px){.ft-top{grid-template-columns:1fr 1fr}}
+  footer h4{
+    font-family:var(--mono); font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; color:color-mix(in oklab, var(--bronze) 65%, white 30%);
+    margin:0 0 14px; font-weight:500;
+  }
+  footer .brand-blk h3{
+    font-family:var(--serif); font-weight:400; color:var(--cream);
+    font-size: clamp(28px, 3vw, 40px); line-height:1.05;
+    margin: 12px 0 14px; max-width: 14ch; letter-spacing:-0.005em;
+  }
+  footer .brand-blk h3 em{color: color-mix(in oklab, var(--bronze) 60%, white 30%); font-style:italic}
+  footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px}
+  footer ul a{font-size:14.5px; color:color-mix(in oklab, var(--cream) 78%, transparent)}
+  footer ul a:hover{color:var(--cream)}
+  .ft-bot{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    padding-top:24px;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.06em;
+    color:color-mix(in oklab, var(--cream) 60%, transparent);
+  }
+  .ft-bot .social a{
+    display:inline-flex; align-items:center; gap:8px; color:inherit;
+    padding:6px 12px; border-radius:999px; border:1px solid color-mix(in oklab, var(--cream) 18%, transparent);
+  }
+  .ft-bot .social a:hover{border-color:var(--bronze); color:var(--cream)}
+
+  /* ---------- subtle motion ---------- */
+  @keyframes rise {
+    from{opacity:0; transform:translateY(14px)}
+    to{opacity:1; transform:none}
+  }
+  .reveal{animation: rise .9s cubic-bezier(.2,.7,.2,1) both}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="4D Consulting home">
+      <span class="mark" aria-hidden="true"></span>
+      <span>4D&nbsp;Consulting</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#proposal">Proposal Writing</a></li>
+        <li><a href="#coaching">Coaching</a></li>
+        <li><a href="#business">Business Strategy</a></li>
+        <li><a href="#testimonials">Clients</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="#book"><span class="dot"></span>Book a Call</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">4D&nbsp;Consulting&nbsp;Kft. &nbsp;·&nbsp; Est. Hungary</span>
+          <h1 class="display">We are <em>4D&nbsp;Consulting</em>&nbsp;Kft.</h1>
+          <p class="lede">A boutique innovation consultancy bridging DeepTech with DeepBusiness™ — helping radical ventures secure Horizon Europe funding through futureproof innovation design.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#book">Book a Call <span class="arrow">↗</span></a>
+            <a class="btn btn-ghost" href="#about">About the team <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="hero-meta reveal" style="animation-delay:.15s">
+          <div>
+            <span>Focus</span>
+            <p>Horizon&nbsp;Europe funding, EIC innovation coaching, business strategy.</p>
+          </div>
+          <div>
+            <span>Approach</span>
+            <p>DeepBusiness™ — winning patterns aggregated from 100+ deeptech sub-sectors.</p>
+          </div>
+          <div>
+            <span>Led&nbsp;by</span>
+            <p>Roland Zonai — former EU evaluator &amp; EIC business coach.</p>
+          </div>
+          <div>
+            <span>Track&nbsp;record</span>
+            <p>€100M+ in evaluated funding requests &nbsp;·&nbsp; 20+ ventures coached.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <section class="logos" aria-label="Selected deeptech clients">
+    <div class="wrap logos-inner">
+      <div class="logos-label">Some deeptech startups we have coached</div>
+      <div class="logo-row">
+        <span class="logo-chip">Senzo</span>
+        <span class="logo-chip">Aksense</span>
+        <span class="logo-chip">Genera&nbsp;Research</span>
+        <span class="logo-chip">Anbiome&nbsp;Labs</span>
+        <span class="logo-chip">EN-TECH&nbsp;Italia</span>
+        <span class="logo-chip">Cardiokol</span>
+        <span class="logo-chip">H-AERO</span>
+        <span class="logo-chip">InnoBrain</span>
+        <span class="logo-chip">SliBio</span>
+        <span class="logo-chip">ALOS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label"><span class="num">01</span>About</span>
+        <div>
+          <h2 class="title">Enhancing the business models around <em>your radical idea</em>.</h2>
+          <p>We redesign your scalability and impact to be appealing to your future investors — built on hands-on experience from all sides of the EU funding table.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="photo reveal">
+          <span class="tag">Portrait · Roland Zonai</span>
+          <span class="corner">img · 4/5</span>
+        </div>
+        <div class="about-body reveal" style="animation-delay:.1s">
+          <span class="led-by">Led by Roland Zonai</span>
+          <h3>A former EU funding evaluator, EIC business coach, and innovation ecosystem builder — combined into one practice.</h3>
+          <p>Roland brings together perspectives from every side of the table: as a former EU funding evaluator, European Innovation Council business coach, ecosystem builder, and entrepreneur. He blends these into a sparkling cocktail of insight to give you futureproof business models that secure long-term impact creation.</p>
+          <p>He helps de-risk your solution by redesigning its delivery to the market — upgrading strategies with winning patterns aggregated from evaluating <strong>22,000 pages of business plans</strong> as a Horizon Europe expert evaluator.</p>
+          <ul class="creds">
+            <li>Horizon Europe expert evaluator</li>
+            <li>EIC certified business coach</li>
+            <li>Deeptech innovation strategist</li>
+            <li>Future-foresight practitioner</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Track record">
+    <div class="wrap">
+      <div class="stats-head">
+        <div>
+          <span class="eyebrow">Track record</span>
+          <h2>Numbers that <em>compound</em> across every engagement.</h2>
+        </div>
+        <p style="max-width:36ch; color: color-mix(in oklab, var(--cream) 72%, transparent); margin:0">Detailed Horizon Europe coaching performance indicators are available on the official European Innovation Council Coach Profile.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="num">100<small>+</small></div>
+          <div class="lab">Applications evaluated under Horizon Europe funding programs.</div>
+        </div>
+        <div class="stat">
+          <div class="num">€100<small>M+</small></div>
+          <div class="lab">Total funding request of projects where Roland decided on allocating EU funding.</div>
+        </div>
+        <div class="stat">
+          <div class="num">20<small>+</small></div>
+          <div class="lab">Deeptech innovations coached with EIC methodology.</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.81<small>/5</small></div>
+          <div class="lab">Business development impact for coached SMEs through refined business models.</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.97<small>/5</small></div>
+          <div class="lab">Empowerment of coached SMEs for addressing their challenges.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES INTRO -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label"><span class="num">02</span>Services</span>
+        <div>
+          <h2 class="title">360° innovation consulting across <em>three pillars</em>.</h2>
+          <p>Three interlocking services — funding, technology, business — designed to redesign your delivery to market and increase fundraising success.</p>
+        </div>
+      </div>
+
+      <!-- SERVICE I -->
+      <div id="proposal" class="service">
+        <div class="svc-media">
+          <div class="photo wide">
+            <span class="tag">EU Proposal Writing · workspace</span>
+            <span class="corner">img · 16/10</span>
+          </div>
+        </div>
+        <div class="svc-body">
+          <div class="svc-num"><span class="roman">I.</span> Funding Pillar</div>
+          <h3>Horizon Europe <em>Proposal Writing</em>.</h3>
+          <p>Conventional agencies convert your business plan into the EU funding application format. We go further — redesigning your solution to align with EU values, increasing fundraising success and unlocking multi-million euro Horizon Europe applications.</p>
+          <div class="svc-features">
+            <div>
+              <h4>Insider experience</h4>
+              <p>Hands-on insights from winning multi-million euro Horizon Europe applications, distilled into your proposal.</p>
+            </div>
+            <div>
+              <h4>Design-thinking, EU lens</h4>
+              <p>We don't just translate — we redesign your solution to be aligned with EU values and evaluator expectations.</p>
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="#book">Discuss your proposal <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- SERVICE II -->
+      <div id="coaching" class="service reverse">
+        <div class="svc-media">
+          <div class="photo wide">
+            <span class="tag">EIC Innovation Coaching</span>
+            <span class="corner">img · 16/10</span>
+          </div>
+        </div>
+        <div class="svc-body">
+          <div class="svc-num"><span class="roman">II.</span> Technology Pillar</div>
+          <h3>EIC Innovation Coaching &amp; <em>Exponential Impact</em>.</h3>
+          <p>Redesign the technical aspects of your innovation through a coaching process that follows the official European Innovation Council methodology — building a robust, scalable solution with measurable, multi-sectoral impact.</p>
+          <div class="svc-features">
+            <div>
+              <h4>Certified innovation coaching</h4>
+              <p>Proven EIC methodology, applied step-by-step to make your technology scalable, robust, and ready for evaluation.</p>
+            </div>
+            <div>
+              <h4>Exponential technology scoring</h4>
+              <p>A proprietary scoring method built from evaluating 100+ Horizon Europe applications — clarifies how to create EU-level impact.</p>
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="#book">Start coaching <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- SERVICE III -->
+      <div id="business" class="service">
+        <div class="svc-media">
+          <div class="photo wide">
+            <span class="tag">Business Strategy &amp; Future Foresight</span>
+            <span class="corner">img · 16/10</span>
+          </div>
+        </div>
+        <div class="svc-body">
+          <div class="svc-num"><span class="roman">III.</span> Business Pillar</div>
+          <h3>Business Strategy Design &amp; <em>Future Foresight</em>.</h3>
+          <p>Understand current and future markets, then develop a complex market-access strategy grounded in the European Innovation Council market-penetration model. We identify weaknesses, propose cross-sectoral plays, and de-risk your business model.</p>
+          <div class="svc-features">
+            <div>
+              <h4>Winning business models</h4>
+              <p>Out-of-the-box patterns recombined from successful Horizon EU projects — we identify weaknesses and surface cross-sectoral strategies.</p>
+            </div>
+            <div>
+              <h4>Innovation radar</h4>
+              <p>A tailored radar of complementary technologies and trends — so your business model adapts to access future markets.</p>
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="#book">Map your strategy <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label"><span class="num">03</span>Clients</span>
+        <div>
+          <h2 class="title">Our clients said <em>it best</em>.</h2>
+          <p>Selected voices from deeptech founders and project coordinators we've worked with across the European Innovation Council ecosystem.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="t-scroll">
+        <article class="t-card">
+          <p class="quote">Roland's approach is like a cheat sheet for proposal writing. He has seen hundreds responding to similar questions and knows what makes a good answer versus a bad one. This proposal writing saved us 50% of the time.</p>
+          <div class="who">
+            <div class="avatar">AR</div>
+            <p><strong>Aron Rachamim</strong><br><span>President &amp; COO · Senzo, Inc.</span></p>
+          </div>
+        </article>
+        <article class="t-card">
+          <p class="quote">Due to the complex nature of the EIC Accelerator questions, Roland's guidance was beneficial to align everyone's minds. With his help, it became possible to accomplish tasks that were previously invisible.</p>
+          <div class="who">
+            <div class="avatar">SV</div>
+            <p><strong>Prof. Slobodan Vukicevic</strong><br><span>Coordinator · OSTEOGROW, UniZg</span></p>
+          </div>
+        </article>
+        <article class="t-card">
+          <p class="quote">Roland provided much greater clarity, helping us understand the questions better than what the original EIC explanations offered.</p>
+          <div class="who">
+            <div class="avatar">AK</div>
+            <p><strong>Dr. Asiye Karakullukçu</strong><br><span>CEO · Aksense Medical Biotechnology</span></p>
+          </div>
+        </article>
+        <article class="t-card">
+          <p class="quote">Anyone who thought the EIC Accelerator process was simple will soon find out how complicated it truly is. Roland saved us a couple of hundred hours of writing answers.</p>
+          <div class="who">
+            <div class="avatar">IM</div>
+            <p><strong>Igor Martinovic</strong><br><span>President · Anbiome Labs</span></p>
+          </div>
+        </article>
+        <article class="t-card">
+          <p class="quote">The fact that Roland already knows the required resources and the number of people needed from our side was advantageous — especially for those who lack experience.</p>
+          <div class="who">
+            <div class="avatar">RN</div>
+            <p><strong>Rosa Anna Nastro</strong><br><span>Founder · EN-TECH Italia</span></p>
+          </div>
+        </article>
+        <article class="t-card">
+          <p class="quote">Roland's modular approach helped us see the value change of our product when different business models are applied. It was much clearer in this way.</p>
+          <div class="who">
+            <div class="avatar">AR</div>
+            <p><strong>Aron Rachamim</strong><br><span>President &amp; COO · Senzo, Inc.</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK A CALL -->
+  <section id="book" class="book">
+    <div class="wrap">
+      <div class="book-grid">
+        <div>
+          <span class="eyebrow">Let's talk</span>
+          <h2>Let's craft your <em>DeepBusiness™</em> approach.</h2>
+          <p>Start your funding journey by forging a path to fuel your radical idea. Schedule a free call to understand how we can customize the DeepBusiness™ approach to your innovation.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://calendly.com/roland-zonai/online-meeting" target="_blank" rel="noopener">Book a Call <span class="arrow">↗</span></a>
+            <a class="btn btn-ghost" href="mailto:hello@4d-consulting.com">Send a message <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="photo">
+          <span class="tag">Roland · pointing at his calendar</span>
+          <span class="corner">img · 4/5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="brand-blk">
+        <a class="brand" href="#top" style="color:var(--cream)">
+          <span class="mark" aria-hidden="true"></span>
+          <span style="color:var(--cream)">4D&nbsp;Consulting</span>
+        </a>
+        <h3>Bridging <em>DeepTech</em> with <em>DeepBusiness™</em>.</h3>
+        <p style="margin:0; max-width:40ch; color:color-mix(in oklab, var(--cream) 65%, transparent); font-size:14.5px">A boutique innovation consultancy headquartered in Hungary. Operating across the EU.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#proposal">Proposal Writing</a></li>
+          <li><a href="#coaching">Innovation Coaching</a></li>
+          <li><a href="#business">Business Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Clients</a></li>
+          <li><a href="#book">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Data Protection</a></li>
+          <li><a href="https://eic.ec.europa.eu/system/files/2023-11/EIC-Board-CoC-2023_final.pdf" target="_blank" rel="noopener">EIC Code of Conduct</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div>© 2026 · 4D Consulting Kft.</div>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/rolandzonai/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

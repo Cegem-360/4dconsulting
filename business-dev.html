@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Business Strategy & Future Foresight — 4D Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #0B1424;
+    --bg-2:      #0E1A2F;
+    --bg-3:      #131F36;
+    --bg-card:   #15233D;
+    --line:      rgba(255,255,255,0.08);
+    --line-2:    rgba(255,255,255,0.14);
+    --text:      #FFFFFF;
+    --text-2:    rgba(255,255,255,0.78);
+    --text-3:    rgba(255,255,255,0.55);
+    --text-4:    rgba(255,255,255,0.38);
+    --gold:      #F5C24A;
+    --gold-2:    #E8B95C;
+    --gold-3:    #BB8736;
+    --gold-soft: rgba(245,194,74,0.16);
+    --blue:      #5BA8FF;
+    --blue-2:    #2E6FB8;
+    /* Wheel-segment colors (match the Futureproof Business Strategy diagram) */
+    --c-research: #3636E6;  /* dark blue / indigo */
+    --c-access:   #FFC727;  /* yellow */
+    --c-pricing:  #E44035;  /* red */
+    --c-forecast: #6FB7F8;  /* light blue */
+    --c-radar:    #3FA0E6;  /* mid blue */
+    --c-foresight:#62D2FF;  /* sky blue */
+
+    --sans:   "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --script: "Allura", "Snell Roundhand", cursive;
+    --mono:   "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --maxw: 1240px;
+    --gut: clamp(20px, 4vw, 56px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background: var(--bg); color:var(--text);
+    font-family:var(--sans); font-weight:400; font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .grid-bg{position:relative; isolation:isolate}
+  .grid-bg::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1.5px),
+      linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.25) 100%);
+    background-size: 28px 28px, 100% 100%;
+    pointer-events:none;
+  }
+  .grid-bg::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245,194,74,0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 30%, rgba(46,98,168,0.12), transparent 70%);
+    pointer-events:none;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); position:relative}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky; top:0; z-index:50; background: rgba(11,20,36,0.78); backdrop-filter: blur(12px); border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding: 14px var(--gut); display:flex; align-items:center; justify-content:space-between; gap:24px}
+  .brand img{height:72px; width:auto; display:block}
+  .nav ul{display:flex; gap:30px; list-style:none; margin:0; padding:0}
+  .nav ul a{font-size:14px; font-weight:500; color:var(--text-2); transition: color .15s}
+  .nav ul a:hover{color:var(--gold)}
+  .nav ul a.active{color:var(--gold)}
+  .nav .cta{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:999px; background: linear-gradient(180deg, var(--gold), var(--gold-2)); color:#1A1206; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; box-shadow: 0 6px 20px rgba(245,194,74,0.22), inset 0 1px 0 rgba(255,255,255,.4); transition: transform .15s}
+  .nav .cta:hover{transform:translateY(-1px)}
+  @media (max-width: 880px){.nav ul{display:none}}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{display:inline-flex; align-items:center; gap:10px; padding: 14px 26px; border-radius:8px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; transition: transform .15s, box-shadow .15s, border-color .15s, color .15s}
+  .btn-gold{background: linear-gradient(180deg, var(--gold), var(--gold-2)); color:#1A1206; box-shadow: 0 8px 24px rgba(245,194,74,0.20), inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-gold:hover{transform:translateY(-1px); box-shadow: 0 14px 36px rgba(245,194,74,0.35)}
+  .btn-ghost{color: var(--text-2); border: 1px solid var(--line-2); background: transparent}
+  .btn-ghost:hover{border-color: var(--gold); color: var(--gold)}
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; justify-content:center}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase; color: var(--gold)}
+
+  /* ---------- HERO ---------- */
+  .hero{padding: clamp(40px, 6vw, 80px) 0 clamp(28px, 4vw, 48px); position:relative; text-align:center}
+  .hero .kicker{
+    font-size: clamp(15px, 1.2vw, 17px);
+    color: var(--text-2); margin-bottom: 10px;
+    letter-spacing: .01em;
+  }
+  h1.display{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.05; letter-spacing:-0.02em;
+    margin: 0 auto;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  h1.display .gold{
+    background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color: transparent;
+  }
+
+  /* ---------- WHEEL ---------- */
+  .wheel-wrap{padding: clamp(28px, 4vw, 48px) 0 clamp(56px, 7vw, 90px)}
+  .wheel{
+    max-width: 940px; margin: 0 auto;
+    border-radius: 18px; overflow:hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(245,194,74,0.10);
+    background: #131E33;
+  }
+  .wheel img{width:100%; height:auto; display:block}
+  .wheel-legend{
+    display:grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+    max-width: 940px; margin: 22px auto 0;
+  }
+  @media (max-width: 880px){.wheel-legend{grid-template-columns: repeat(3, 1fr)}}
+  @media (max-width: 540px){.wheel-legend{grid-template-columns: repeat(2, 1fr)}}
+  .wheel-legend a{
+    display:flex; align-items:center; gap:10px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.025);
+    border:1px solid var(--line); border-radius: 8px;
+    color: var(--text-2); font-size: 11.5px; font-weight: 600;
+    letter-spacing: .04em;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
+  }
+  .wheel-legend a:hover{
+    color: var(--text); background: rgba(255,255,255,0.05);
+    border-color: var(--line-2); transform: translateY(-2px);
+  }
+  .wheel-legend .dot{
+    width: 14px; height:14px; border-radius:50%; flex:0 0 auto;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+  }
+
+  /* ---------- MODEL SECTIONS ---------- */
+  .models{padding: 0 0 clamp(56px, 7vw, 90px)}
+  .model-card{
+    --accent: var(--gold);
+    background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+    border: 1px solid var(--line); border-radius: 18px;
+    padding: clamp(28px, 4vw, 44px);
+    margin-bottom: 18px;
+    position:relative;
+    scroll-margin-top: 120px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .model-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width: 4px;
+    background: var(--accent);
+    border-radius: 18px 0 0 18px;
+  }
+  .model-card:hover{
+    box-shadow: 0 24px 60px rgba(0,0,0,.4);
+    border-color: rgba(255,255,255,0.18);
+  }
+  .model-card .head{
+    display:flex; align-items:center; gap: 18px; margin-bottom: 18px;
+  }
+  .model-card .head .num{
+    width: 56px; height: 56px; border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    color: var(--accent); display:grid; place-items:center;
+    font-family: var(--sans); font-weight: 800; font-size: 18px; letter-spacing: -.02em;
+  }
+  .model-card .head .label{
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .26em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .model-card h3{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.015em;
+    margin: 14px 0 18px;
+    text-wrap: balance;
+  }
+  .model-card > p{
+    color: var(--text-2); font-size: 14.5px; line-height: 1.7;
+    margin: 0 0 24px; max-width: 70ch;
+  }
+  .model-card .val-label{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .26em;
+    text-transform: uppercase; color: var(--accent);
+    display:flex; align-items:center; gap: 12px;
+    margin: 0 0 14px;
+  }
+  .model-card .val-label::after{
+    content:""; flex:1; height:1px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 40%, transparent), transparent);
+  }
+  .model-card ul{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 10px 24px;
+  }
+  @media (max-width: 760px){.model-card ul{grid-template-columns: 1fr}}
+  .model-card ul li{
+    color: var(--text-2); font-size: 13.5px; line-height: 1.55;
+    padding-left: 18px; position:relative;
+  }
+  .model-card ul li::before{
+    content:""; position:absolute; left:0; top:.55em;
+    width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+  }
+  /* Per-section accent overrides */
+  .m-research  {--accent: var(--c-research)}
+  .m-access    {--accent: var(--c-access)}
+  .m-pricing   {--accent: var(--c-pricing)}
+  .m-forecast  {--accent: var(--c-forecast)}
+  .m-radar     {--accent: var(--c-radar)}
+  .m-foresight {--accent: var(--c-foresight)}
+
+  /* ---------- DEEPBUSINESS BAND ---------- */
+  .deepb{background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding: clamp(56px, 7vw, 90px) 0}
+  .deepb h2.section-title{
+    text-align:center;
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(20px, 2.2vw, 28px);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin: 0 0 40px;
+  }
+  .deepb h2.section-title .blue{color: var(--blue)}
+  .deepb h2.section-title .gold{
+    background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color: transparent;
+  }
+  .deepb-grid{
+    display:grid; grid-template-columns: 1.05fr 1fr;
+    gap: clamp(28px, 5vw, 60px); align-items:start;
+  }
+  @media (max-width: 900px){.deepb-grid{grid-template-columns: 1fr}}
+  .deepb-grid h3{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(22px, 2.4vw, 30px);
+    letter-spacing:-0.015em; margin: 14px 0 18px;
+    text-wrap: balance;
+  }
+  .deepb-grid p{color: var(--text-2); font-size: 14.5px; line-height: 1.7; margin: 0 0 14px; max-width: 58ch}
+  .why-card{
+    background: linear-gradient(180deg, rgba(91,168,255,0.08), rgba(11,20,36,0));
+    border: 1px solid rgba(91,168,255,0.25);
+    border-radius: 16px;
+    padding: clamp(24px, 3vw, 36px);
+  }
+  .why-card .lab{
+    font-family: var(--mono); font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 14px;
+  }
+  .why-card h4{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(18px, 1.8vw, 22px); margin: 0 0 14px;
+  }
+  .why-card p{color: var(--text-2); font-size: 14px; line-height: 1.7; margin: 0 0 10px}
+
+  /* ---------- FORESIGHT SERVICES ---------- */
+  .foresight{padding: clamp(56px, 7vw, 90px) 0}
+  .foresight h2.section-title{
+    text-align:center;
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(20px, 2.2vw, 28px);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin: 0 0 40px;
+  }
+  .fore-grid{
+    display:grid; grid-template-columns: 1.05fr 1.4fr;
+    gap: clamp(28px, 5vw, 60px); align-items:start;
+  }
+  @media (max-width: 900px){.fore-grid{grid-template-columns: 1fr}}
+  .fore-head h3{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(22px, 2.4vw, 32px);
+    letter-spacing: -0.015em; margin: 14px 0 0;
+    text-wrap: balance;
+  }
+  .fore-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap: 18px}
+  .fore-list li{
+    display:flex; gap: 18px; align-items:flex-start;
+    background: var(--bg-3); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .fore-list li:hover{
+    border-color: rgba(245,194,74,0.3);
+    transform: translateX(4px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.3);
+  }
+  .fore-list .ic{
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(245,194,74,0.2), rgba(245,194,74,0.04));
+    border: 1px solid rgba(245,194,74,0.3);
+    color: var(--gold); display:grid; place-items:center;
+    flex:0 0 auto;
+  }
+  .fore-list .copy h4{
+    font-family: var(--sans); font-weight: 800;
+    font-size: 15px; margin: 0 0 6px;
+  }
+  .fore-list .copy p{color: var(--text-3); font-size: 13.5px; line-height: 1.55; margin: 0}
+
+  /* ---------- SAMPLE REPORT ---------- */
+  .sample{padding: clamp(56px, 7vw, 90px) 0; background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .sample-card{
+    display:grid; grid-template-columns: 1fr 1.2fr;
+    background: linear-gradient(135deg, rgba(46,98,168,0.18), rgba(11,20,36,0.6));
+    border: 1px solid var(--line); border-radius: 18px;
+    overflow:hidden;
+  }
+  @media (max-width: 900px){.sample-card{grid-template-columns: 1fr}}
+  .sample-img{
+    position:relative; min-height: 380px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(91,168,255,0.25), transparent 60%),
+      linear-gradient(135deg, #1E2D49, #0B1424);
+    display:grid; place-items:end center;
+    overflow:hidden;
+  }
+  .sample-img img{
+    width:100%; height:100%; object-fit:cover; object-position: center 15%;
+  }
+  .sample-body{
+    padding: clamp(28px, 4vw, 44px);
+    display:flex; flex-direction:column; gap: 18px; justify-content:center;
+  }
+  .sample-body .label{
+    display:inline-flex; align-self:flex-start;
+    font-family:var(--mono); font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold);
+    padding: 6px 12px; border:1px solid rgba(245,194,74,0.3); border-radius: 4px;
+  }
+  .sample-body h3{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -0.01em;
+    margin: 0; text-wrap: balance;
+    text-transform: uppercase;
+  }
+  .sample-body h3 .gold{
+    background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color: transparent;
+  }
+  .sample-body p{color: var(--text-2); font-size: 14.5px; line-height: 1.7; margin: 0}
+
+  /* ---------- TESTI ---------- */
+  .testi{padding: clamp(56px, 7vw, 90px) 0; text-align:center}
+  .testi-card{
+    max-width: 760px; margin: 18px auto 0;
+    background: var(--bg-2); border:1px solid var(--line); border-radius: 14px;
+    padding: clamp(28px, 4vw, 44px);
+    position:relative;
+  }
+  .testi-card .quote{font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; color: var(--text); margin: 0 0 24px; text-wrap: pretty}
+  .testi-card .quote::before{content:"\201C"; position:absolute; left: 18px; top: 8px; font-family: var(--script); font-size: 80px; line-height:1; color: var(--gold-soft)}
+  .testi-card .who{display:flex; align-items:center; justify-content:center; gap: 14px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line)}
+  .testi-card .av{width: 44px; height:44px; border-radius:50%; background: linear-gradient(135deg, var(--blue-2), var(--blue)); color:#fff; font-weight:800; display:grid; place-items:center; font-size: 13px}
+  .testi-card .who p{margin:0; text-align:left}
+  .testi-card .who strong{display:block; font-weight: 700; font-size: 14.5px}
+  .testi-card .who span{font-size: 12px; color: var(--text-3)}
+
+  /* ---------- CRAFT CTA ---------- */
+  .craft{padding: clamp(56px, 7vw, 90px) 0; position:relative}
+  .craft-grid{
+    display:grid; grid-template-columns: 1.1fr 1fr;
+    gap: clamp(28px, 5vw, 72px); align-items:center;
+  }
+  @media (max-width: 980px){.craft-grid{grid-template-columns:1fr}}
+  .craft h2{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(26px, 3.2vw, 38px);
+    letter-spacing: -.02em; margin: 0 0 16px;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+  .craft h2 .gold{
+    background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color: transparent;
+  }
+  .craft p{color: var(--text-2); font-size: 15px; line-height: 1.7; margin: 0; max-width: 54ch}
+  .craft .btn-row{justify-content:flex-start}
+  .craft-img{
+    position:relative; aspect-ratio: 5/4;
+    background: linear-gradient(135deg, #1E2D49, #0B1424);
+    border-radius: 14px; overflow:hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(245,194,74,0.16);
+  }
+  .craft-img img{width:100%; height:100%; object-fit:cover; object-position: center 15%}
+
+  /* ---------- BRIDGE ---------- */
+  .bridge{text-align:center; padding: clamp(48px, 6vw, 80px) 0; border-top:1px solid var(--line); background: var(--bg-2)}
+  .bridge h2{font-family:var(--sans); font-weight:800; font-size: clamp(28px, 4vw, 52px); margin: 0 0 18px; letter-spacing:-0.015em}
+  .bridge h2 .blue{color: var(--blue)}
+  .bridge h2 .gold{background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3)); -webkit-background-clip:text; background-clip:text; color: transparent}
+  .bridge p{color: var(--text-3); font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin-bottom: 24px}
+  .bridge .social a{display:inline-flex; align-items:center; justify-content:center; width: 44px; height:44px; border-radius:50%; border:1px solid var(--line-2); color: var(--text-2); transition: border-color .15s, color .15s}
+  .bridge .social a:hover{border-color: var(--gold); color: var(--gold)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background: var(--bg); border-top:1px solid var(--line); padding: clamp(40px, 5vw, 60px) 0 24px}
+  .ft-top{display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom: 36px; border-bottom: 1px solid var(--line)}
+  @media (max-width:800px){.ft-top{grid-template-columns:1fr 1fr}}
+  footer h4{font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color: var(--gold); margin:0 0 14px}
+  footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+  footer ul a{font-size:14px; color:var(--text-2)}
+  footer ul a:hover{color:var(--gold)}
+  .ft-logo img{height: 96px; width:auto; margin-left:-10px}
+  .ft-desc{color: var(--text-3); font-size:13.5px; max-width:38ch; margin-top:6px}
+  .ft-bot{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top: 24px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color: var(--text-4)}
+
+  /* anim */
+  .img-anim{opacity: 0; transform: translateY(28px) scale(.96); transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform}
+  .img-anim.is-visible{opacity: 1; transform: none}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .reveal{animation: rise .9s cubic-bezier(.2,.7,.2,1) both}
+  @media (prefers-reduced-motion: reduce){
+    .img-anim{animation: none !important; transition: none !important; opacity:1 !important; transform:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="4D Consulting">
+      <img src="assets/4d-logo.png" alt="4D Consulting" />
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="proposal-writing.html">Proposal Writing</a></li>
+        <li><a href="coaching.html">Coaching</a></li>
+        <li><a class="active" href="business-dev.html">Business Dev</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="book-a-call.html">Book a Call</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero grid-bg">
+    <div class="wrap">
+      <p class="kicker reveal">Transform your business through Roland's</p>
+      <h1 class="display reveal" style="animation-delay:.08s">
+        Futureproof <span class="gold">Business Strategy</span> Model<sup style="font-size:.4em; vertical-align:super">™</sup>
+      </h1>
+      <div class="btn-row reveal" style="animation-delay:.16s">
+        <a class="btn btn-gold" href="book-a-call.html">Book a Call</a>
+        <a class="btn btn-ghost" href="about.html">About Roland</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHEEL -->
+  <section class="wheel-wrap">
+    <div class="wrap">
+      <div class="wheel img-anim">
+        <img src="assets/futureproof-strategy-wheel.jpg" alt="Futureproof Business Strategy — six interconnected models: Market Research & Business Planning, Market Access & Penetration Models, Financial & Pricing Strategy, Financial Forecasting, Innovation Radar, Future Foresight & Business Models" />
+      </div>
+      <div class="wheel-legend">
+        <a href="#m-research"><span class="dot" style="background: var(--c-research)"></span>Market Research</a>
+        <a href="#m-access"><span class="dot" style="background: var(--c-access)"></span>Market Access</a>
+        <a href="#m-pricing"><span class="dot" style="background: var(--c-pricing)"></span>Financial &amp; Pricing</a>
+        <a href="#m-forecast"><span class="dot" style="background: var(--c-forecast)"></span>Financial Forecast</a>
+        <a href="#m-radar"><span class="dot" style="background: var(--c-radar)"></span>Innovation Radar</a>
+        <a href="#m-foresight"><span class="dot" style="background: var(--c-foresight)"></span>Future Foresight</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL SECTIONS -->
+  <section class="models">
+    <div class="wrap">
+
+      <article class="model-card m-research" id="m-research">
+        <div class="head">
+          <span class="num">01</span>
+          <span class="label">Market Research &amp; Business Planning</span>
+        </div>
+        <h3>Market Research &amp; Business Planning</h3>
+        <p>An end-to-end view of how your deeptech technology becomes a business: a competitive landscape that surfaces real-world unmet needs, a value proposition that converts to revenue, and a business plan that holds up against EU and institutional review.</p>
+        <div class="val-label">Values delivered by Roland</div>
+        <ul>
+          <li>Innovation-focused market segmentation, identifying the first pain points to address.</li>
+          <li>Comprehensive competitive intelligence — who is doing what, where, and what wins.</li>
+          <li>Robust analysis of past and current market shifts, with reactive growth strategies.</li>
+          <li>Ecosystem mapping for partnerships, helping you assemble allies over time.</li>
+          <li>Strategic business plan tailored to investors and EU evaluators with measurable KPIs.</li>
+        </ul>
+      </article>
+
+      <article class="model-card m-access" id="m-access">
+        <div class="head">
+          <span class="num">02</span>
+          <span class="label">Market Access &amp; Penetration Models</span>
+        </div>
+        <h3>Market Access &amp; Penetration Models</h3>
+        <p>A research-backed roadmap to land your innovation in the market — covering price-elasticity calibrated entry points, modular launch sequencing, and scenario analysis under uncertainty. The objective: TRL-to-Sales alignment that survives reality.</p>
+        <div class="val-label">Values delivered by Roland</div>
+        <ul>
+          <li>Forehand market access roadmap sequenced for capital efficiency.</li>
+          <li>Penetration models per segment — channel selection, time-to-revenue, gross margin.</li>
+          <li>Visual concept models for buy-side decision-makers and EU funding committees.</li>
+          <li>Scenario analysis for uncertainty planning under multiple market trajectories.</li>
+          <li>Foundation for financial and pricing strategy aligned to deeptech scaling curves.</li>
+        </ul>
+      </article>
+
+      <article class="model-card m-pricing" id="m-pricing">
+        <div class="head">
+          <span class="num">03</span>
+          <span class="label">Financial &amp; Pricing Strategy</span>
+        </div>
+        <h3>Financial &amp; Pricing Strategy</h3>
+        <p>Pricing is the most under-leveraged growth lever in deeptech. We build the pricing architecture, model the unit economics, and design the financing stack alongside it — so revenue and capital reinforce each other instead of competing.</p>
+        <div class="val-label">Values delivered by Roland</div>
+        <ul>
+          <li>Financial projections modelled on adoption forecasts, sensitivity-tested for honesty.</li>
+          <li>Funding strategy for innovation lifecycle: blended grant, equity, venture debt.</li>
+          <li>Pricing optimisation based on customer segments and willingness-to-pay.</li>
+          <li>Scenario analysis for financials, including stress-tested downside paths.</li>
+          <li>Friction-less financials demonstrating viability to investors and EU evaluators.</li>
+        </ul>
+      </article>
+
+      <article class="model-card m-forecast" id="m-forecast">
+        <div class="head">
+          <span class="num">04</span>
+          <span class="label">Financial Forecasting</span>
+        </div>
+        <h3>Financial Forecasting</h3>
+        <p>Forecasting that's grounded in real assumptions, not optimism — a long-range three-statement model with sensitivity analysis, cash-flow runway and milestone-mapped capital needs. Built so the founder can defend every line under hostile due-diligence.</p>
+        <div class="val-label">Values delivered by Roland</div>
+        <ul>
+          <li>Multi-year financial projections; an end-to-end view of capital appetite.</li>
+          <li>Modelling of new product / market launches against TAM/SAM/SOM.</li>
+          <li>Visibility into capital and timing — financing needs reverse-engineered to milestones.</li>
+          <li>Stress-testing with market shift scenarios, mapped to evaluator concerns.</li>
+          <li>Strategic business plan tailored to innovation goals and KPI tracking cadence.</li>
+        </ul>
+      </article>
+
+      <article class="model-card m-radar" id="m-radar">
+        <div class="head">
+          <span class="num">05</span>
+          <span class="label">Innovation Radar</span>
+        </div>
+        <h3>Innovation Radar</h3>
+        <p>An ongoing scan of adjacent technologies, emerging entrants, and trajectory shifts in your market. We turn weak signals into strategic options — so your venture sees competitor moves and customer-shift opportunities before they're priced in.</p>
+        <div class="val-label">Values delivered by Roland</div>
+        <ul>
+          <li>Identification of emerging competitor technologies relevant to your roadmap.</li>
+          <li>Assessment of technology-maturity level, gauging when to act, when to wait.</li>
+          <li>Evaluation of competition vs. synergy potential — frenemy mapping for deeptech.</li>
+          <li>Deployment plan for new developments &amp; dynamic scenario sensing.</li>
+          <li>Visibility into future industry shifts, charting your competitive landscape.</li>
+        </ul>
+      </article>
+
+      <article class="model-card m-foresight" id="m-foresight">
+        <div class="head">
+          <span class="num">06</span>
+          <span class="label">Future Foresight &amp; Business Models</span>
+        </div>
+        <h3>Future Foresight &amp; Business Models</h3>
+        <p>Beyond a roadmap: a structured method for designing the next-generation business model around your deeptech. Built on scenario-set thinking, alternative-future construction, and validated against EIC evaluator expectations and corporate-strategy practice.</p>
+        <div class="val-label">Values delivered by Roland</div>
+        <ul>
+          <li>Identification of vulnerabilities in current business models a horizon out.</li>
+          <li>Evolution roadmaps across 3–10 year horizons with weighted scenarios.</li>
+          <li>Mitigation strategies for emerging competitor technologies, ranked by impact.</li>
+          <li>Diversification approaches for expansion into adjacent markets and verticals.</li>
+          <li>Forward-positioned model for sustained relevance through the next funding cycle.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- DEEPBUSINESS BAND -->
+  <section class="deepb">
+    <div class="wrap">
+      <h2 class="section-title"><span class="blue">DeepBusiness™</span> <span class="gold">around your DeepTech</span></h2>
+      <div class="deepb-grid">
+        <div>
+          <span class="eyebrow">Methodology</span>
+          <h3>Business strategy redesigned around your breakthrough innovation</h3>
+          <p>I trust real-world data to leverage the strongest insights from your deeptech innovation. I'm not a generalist with a one-size template — I explore your industry alongside you, mapping its competitive edges, social shifts, emerging technologies, financial currents and political tides. The pace is yours.</p>
+          <p>The output: a strategy that is read-and-recognised by your team, your evaluators, and your capital allocators alike.</p>
+        </div>
+        <aside class="why-card">
+          <div class="lab">Why I'm Different</div>
+          <h4>From a strategy designer's notebook</h4>
+          <p>I'm a futurist by training. Strategy advisors who treat business strategy as a static deliverable miss the way deeptech ventures actually evolve. I treat strategy as a living, updateable system — built in collaboration with the founders and reframed every time a major external signal shifts the operating environment.</p>
+          <p>That means: fewer slide decks. More working canvases the team can update between funding rounds.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORESIGHT SERVICES -->
+  <section class="foresight">
+    <div class="wrap">
+      <h2 class="section-title">Future Foresight Services</h2>
+      <div class="fore-grid">
+        <div class="fore-head">
+          <span class="eyebrow">Your Market's Complete Future</span>
+          <h3>Your market's complete future, foresighted.</h3>
+        </div>
+        <ul class="fore-list">
+          <li>
+            <span class="ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+              </svg>
+            </span>
+            <div class="copy">
+              <h4>Future scenarios, mapped &amp; weighted</h4>
+              <p>3–10 year scenario sets across technology, regulation and demand — each one weighted by likelihood and impact, ready to inform funding strategy.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <path d="M3.3 7L12 12l8.7-5M12 22V12"/>
+              </svg>
+            </span>
+            <div class="copy">
+              <h4>Redesign your business model in line with shifting fundamentals</h4>
+              <p>Iterative business-model canvas: refactored quarterly against new evidence — protecting margin without locking in obsolete assumptions.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12l5 5 12-12"/>
+              </svg>
+            </span>
+            <div class="copy">
+              <h4>Forecast and prepare for futures with high-yield upside</h4>
+              <p>Continuous upside-only forward-looking analysis — focused on where the next breakthrough purchase order, partnership or grant is most likely to land.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE REPORT -->
+  <section class="sample">
+    <div class="wrap">
+      <article class="sample-card">
+        <div class="sample-img img-anim">
+          <img src="assets/business-dev-roland.webp" alt="Roland Zonai — strategist" />
+        </div>
+        <div class="sample-body">
+          <span class="label">Sample Report</span>
+          <h3>Charting Disruption: How <span class="gold">H-Aero</span> aligned technology and markets for commercial success.</h3>
+          <p>How a deeptech aerospace venture moved from a working prototype to a commercial-ready offer in under 18 months — by reframing the technology around an adjacent, higher-margin market most of the team hadn't considered. Walks through the radar scan, the foresight workshop, and the resulting business-model pivot.</p>
+          <div><a class="btn btn-gold" href="book-a-call.html">Download the Sample Report</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testi">
+    <div class="wrap">
+      <span class="eyebrow">Client Voice</span>
+      <div class="testi-card">
+        <p class="quote">The approach Roland follows clarifies the kind of detail it takes to deliver a credible plan. He's worked through hundreds of these processes and knows exactly which questions investors want to find answers to. That's the value.</p>
+        <div class="who">
+          <div class="av">IM</div>
+          <p><strong>Igor Martinovic</strong><span>President · Anbiome Labs</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT CTA -->
+  <section class="craft grid-bg">
+    <div class="wrap">
+      <div class="craft-grid">
+        <div class="reveal">
+          <span class="eyebrow">Let's Talk</span>
+          <h2>Let's craft your <span class="gold">DeepBusiness™</span> approach.</h2>
+          <p>Start your strategy journey by mapping the futures that matter most. Schedule a free call to understand how we can customise the DeepBusiness™ approach to your innovation.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="book-a-call.html">Book a Call</a>
+            <a class="btn btn-ghost" href="mailto:hello@4d-consulting.com">Send a Message</a>
+          </div>
+        </div>
+        <div class="craft-img img-anim">
+          <img src="assets/business-dev-roland.webp" alt="Roland Zonai" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section class="bridge">
+    <div class="wrap">
+      <h2>Bridging <span class="blue">DeepTech</span> with <span class="gold">DeepBusiness™</span>.</h2>
+      <p>Follow my work on social media</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/rolandzonai/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 18V10.34H5.67V18H8.34M7 9.18A1.56 1.56 0 1 0 7 6.06A1.56 1.56 0 0 0 7 9.18M18.34 18V13.85C18.34 11.51 16.95 10.33 15.07 10.33C13.79 10.33 13 11.03 12.62 11.62V10.34H10V18H12.62V14.11C12.62 13.06 13.31 12.45 14.17 12.45C15.05 12.45 15.7 12.95 15.7 14.11V18H18.34Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-logo">
+        <img src="assets/4d-logo.png" alt="4D Consulting" />
+        <p style="margin:0; color: var(--text-3); font-size:12px; letter-spacing:.18em; text-transform: uppercase;">Innovation Consulting</p>
+        <p class="ft-desc">A boutique innovation consultancy headquartered in Hungary. Led by Roland Zonai — Horizon Europe expert.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="proposal-writing.html">Proposal Writing</a></li>
+          <li><a href="coaching.html">Coaching</a></li>
+          <li><a href="business-dev.html">Business Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">About Roland</a></li>
+          <li><a href="index.html#testimonials">Clients</a></li>
+          <li><a href="book-a-call.html">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Data Protection Declaration</a></li>
+          <li><a href="https://eic.ec.europa.eu/system/files/2023-11/EIC-Board-CoC-2023_final.pdf" target="_blank" rel="noopener">EIC Code of Conduct</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div>© 2026 · 4D Consulting Kft.</div>
+      <div>Bridging DeepTech with DeepBusiness™</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.img-anim').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

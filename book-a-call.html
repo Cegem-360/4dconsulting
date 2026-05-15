@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Book a Call — 4D Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #0B1424;
+    --bg-2:      #0E1A2F;
+    --line:      rgba(255,255,255,0.08);
+    --line-2:    rgba(255,255,255,0.14);
+    --text:      #FFFFFF;
+    --text-2:    rgba(255,255,255,0.78);
+    --text-3:    rgba(255,255,255,0.55);
+    --text-4:    rgba(255,255,255,0.38);
+    --gold:      #F5C24A;
+    --gold-2:    #E8B95C;
+    --gold-3:    #BB8736;
+    --blue:      #5BA8FF;
+
+    /* Booking card surface tokens (dark — match the site) */
+    --cal-bg:        var(--bg);
+    --cal-card:      var(--bg-3);
+    --cal-ink:       var(--text);
+    --cal-ink-2:     var(--text-2);
+    --cal-ink-3:     var(--text-3);
+    --cal-line:      var(--line-2);
+    /* primary accent (was Calendly blue) — now the site's gold */
+    --cal-blue:      var(--gold);
+    --cal-blue-soft: rgba(245,194,74,0.18);
+    --cal-blue-50:   rgba(245,194,74,0.06);
+
+    --sans:   "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --script: "Allura", "Snell Roundhand", cursive;
+    --mono:   "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --maxw: 1240px;
+    --gut: clamp(20px, 4vw, 56px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background: var(--bg); color:var(--text);
+    font-family:var(--sans); font-weight:400; font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); position:relative}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky; top:0; z-index:50; background: rgba(11,20,36,0.78); backdrop-filter: blur(12px); border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding: 14px var(--gut); display:flex; align-items:center; justify-content:space-between; gap:24px}
+  .brand img{height:72px; width:auto; display:block}
+  .nav ul{display:flex; gap:30px; list-style:none; margin:0; padding:0}
+  .nav ul a{font-size:14px; font-weight:500; color:var(--text-2); transition: color .15s}
+  .nav ul a:hover{color:var(--gold)}
+  .nav ul a.active{color:var(--gold)}
+  .nav .cta{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:999px; background: linear-gradient(180deg, var(--gold), var(--gold-2)); color:#1A1206; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; box-shadow: 0 6px 20px rgba(245,194,74,0.22), inset 0 1px 0 rgba(255,255,255,.4)}
+  @media (max-width: 880px){.nav ul{display:none}}
+
+  /* ---------- BOOKING STAGE ---------- */
+  .stage{
+    background: var(--bg);
+    color: var(--cal-ink);
+    padding: clamp(40px, 6vw, 96px) 0;
+    min-height: calc(100vh - 92px - 240px);
+    position:relative; isolation:isolate;
+  }
+  .stage::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1.5px),
+      linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.25) 100%);
+    background-size: 28px 28px, 100% 100%;
+    pointer-events:none;
+  }
+  .stage::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245,194,74,0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 30%, rgba(46,98,168,0.10), transparent 70%);
+    pointer-events:none;
+  }
+  .stage-inner{
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 var(--gut);
+    font-family: var(--sans);
+  }
+  .stage h1.lead{
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800; color: var(--cal-ink); margin: 0 0 8px;
+    letter-spacing: -.01em;
+  }
+  .stage .stage-sub{
+    color: var(--cal-ink-3); font-size: 14px; margin: 0 0 28px;
+  }
+
+  /* card */
+  .booker{
+    background: var(--cal-card);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    overflow: hidden;
+    display: grid; grid-template-columns: 360px 1fr;
+    position: relative;
+    min-height: 600px;
+  }
+  @media (max-width: 880px){.booker{grid-template-columns:1fr}}
+
+  /* LEFT PANE */
+  .pane-left{
+    padding: 32px 28px;
+    border-right: 1px solid var(--cal-line);
+    position: relative;
+    display:flex; flex-direction:column;
+  }
+  @media (max-width: 880px){.pane-left{border-right:none; border-bottom: 1px solid var(--cal-line)}}
+  .back-btn{
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line-2);
+    background: rgba(255,255,255,0.04); color: var(--gold);
+    display:grid; place-items:center;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    margin-bottom: 18px;
+  }
+  .back-btn:hover{background: rgba(245,194,74,0.10); border-color: var(--gold)}
+  .back-btn.hidden{visibility:hidden}
+  .avatar{
+    width: 56px; height: 56px; border-radius: 50%;
+    overflow:hidden;
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 14px;
+    border: 1px solid var(--line-2);
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover}
+  .who{
+    color: var(--cal-ink-2); font-size: 14.5px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .title-meet{
+    color: var(--cal-ink); font-size: 28px; font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 0 0 22px;
+    line-height: 1.15;
+  }
+  .meta{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap: 14px; color: var(--cal-ink-2); font-size: 14.5px}
+  .meta li{display:flex; align-items:flex-start; gap:10px}
+  .meta li .ic{
+    color: var(--cal-ink-3); flex:0 0 auto;
+    margin-top: 1px;
+  }
+  .pane-foot{
+    margin-top:auto; padding-top: 28px;
+    display:flex; gap: 28px; align-items:center;
+    font-size: 13px;
+  }
+  .pane-foot a{color: var(--gold); font-weight: 700}
+  .pane-foot a:hover{text-decoration: underline}
+
+  /* RIGHT PANE */
+  .pane-right{
+    padding: 32px 36px;
+    position: relative;
+  }
+  @media (max-width: 600px){.pane-right{padding: 28px 22px}}
+  .pane-right h2.h{
+    color: var(--cal-ink);
+    font-size: 22px; font-weight: 800;
+    letter-spacing: -.01em;
+    margin: 0 0 22px;
+  }
+
+  /* CALENDAR */
+  .cal-grid{
+    display:grid; grid-template-columns: 1.45fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 760px){.cal-grid{grid-template-columns: 1fr}}
+  .cal-head{
+    display:flex; align-items:center; gap: 14px;
+    margin-bottom: 12px;
+  }
+  .cal-head .month{
+    font-weight: 700; font-size: 16px; color: var(--cal-ink);
+    letter-spacing: .005em;
+    flex:1; text-align:center;
+  }
+  .cal-nav{
+    width: 32px; height: 32px; border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: rgba(255,255,255,0.04); color: var(--gold);
+    display:grid; place-items:center;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .cal-nav:hover{background: rgba(245,194,74,0.10); border-color: var(--gold)}
+  .cal-nav.solid{background: rgba(245,194,74,0.20); border-color: transparent}
+  .cal-nav:disabled{color: var(--text-4); cursor:not-allowed; background: transparent; border-color: var(--line)}
+  .cal-nav:disabled:hover{background: transparent}
+  .dow{
+    display:grid; grid-template-columns: repeat(7, 1fr);
+    text-align:center; font-size: 11px; font-weight: 700;
+    color: var(--cal-ink-3); letter-spacing: .05em;
+    margin-bottom: 6px;
+  }
+  .dow div{padding: 6px 0}
+  .days{
+    display:grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .day{
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display:grid; place-items:center;
+    font-size: 14.5px; font-weight: 600;
+    color: var(--cal-ink-3);
+    background: transparent;
+    border: 0; padding: 0;
+    cursor: default;
+    position: relative;
+    font-family: var(--sans);
+  }
+  .day.empty{visibility: hidden}
+  .day.available{
+    background: var(--cal-blue-soft);
+    color: var(--gold);
+    cursor: pointer;
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .day.available:hover{background: rgba(245,194,74,0.30); color: #FFE39A}
+  .day.today::after{
+    content:""; position:absolute; bottom: 6%;
+    width: 3px; height: 3px; border-radius:50%;
+    background: var(--text-3);
+  }
+  .day.selected{
+    background: linear-gradient(180deg, var(--gold), var(--gold-2));
+    color: #1A1206;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 10px rgba(245,194,74,.25);
+  }
+  .day.selected:hover{background: linear-gradient(180deg, var(--gold), var(--gold-2))}
+
+  .tz{
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--cal-line);
+    font-size: 14px; color: var(--cal-ink);
+  }
+  .tz .l{font-weight: 700; margin-bottom: 8px}
+  .tz .v{display:inline-flex; align-items:center; gap: 8px; color: var(--cal-ink-2); font-weight: 500}
+  .tz .v svg{color: var(--cal-ink-3)}
+
+  /* TIME SLOTS */
+  .slots-col h3{
+    font-size: 15px; font-weight: 700; color: var(--cal-ink);
+    margin: 0 0 14px;
+  }
+  .slots{display:flex; flex-direction:column; gap: 10px; max-height: 460px; overflow:auto; padding-right: 4px}
+  .slot{
+    appearance:none; -webkit-appearance:none;
+    width: 100%; padding: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(245,194,74,0.45);
+    background: rgba(245,194,74,0.04);
+    color: var(--gold);
+    font-size: 15px; font-weight: 700;
+    cursor:pointer; text-align:center;
+    transition: background .15s, color .15s, transform .15s, border-color .15s;
+    font-family: var(--sans);
+  }
+  .slot:hover{background: rgba(245,194,74,0.12); border-color: var(--gold)}
+  .slot.confirming{
+    flex: 0 0 50%;
+    color: var(--text-3);
+    border-color: var(--line-2);
+    background: rgba(255,255,255,0.03);
+  }
+  .slots-row{display:flex; gap: 8px}
+  .slots-row .slot.next{
+    background: linear-gradient(180deg, var(--gold), var(--gold-2));
+    color: #1A1206; border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 18px rgba(245,194,74,.25);
+  }
+  .slots-row .slot.next:hover{transform: translateY(-1px)}
+  .empty-slots{
+    color: var(--cal-ink-3); font-size: 14px;
+    padding: 28px 10px; text-align:center;
+    background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px dashed var(--line-2);
+  }
+
+  /* DETAILS FORM */
+  .form{display:none; max-width: 540px}
+  .form.active{display:block}
+  .form .field{margin-bottom: 18px}
+  .form label{
+    display:block; font-size: 14px; font-weight: 700;
+    color: var(--cal-ink); margin-bottom: 8px;
+  }
+  .form label .req{color: var(--cal-ink); margin-left: 2px}
+  .form input[type="text"],
+  .form input[type="email"],
+  .form textarea{
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    font-family: var(--sans); font-size: 15px;
+    color: var(--text);
+    background: rgba(255,255,255,0.04);
+    outline: none;
+    transition: box-shadow .15s, border-color .15s, background .15s;
+  }
+  .form input:focus,
+  .form textarea:focus{box-shadow: 0 0 0 3px var(--cal-blue-soft); border-color: var(--gold); background: rgba(245,194,74,0.05)}
+  .form textarea{min-height: 96px; resize: vertical; font-family: var(--sans)}
+  .add-guests{
+    display:inline-flex; align-items:center; padding: 8px 16px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid var(--line-2);
+    color: var(--gold);
+    font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    cursor: pointer; font-family: var(--sans);
+    transition: background .15s, border-color .15s;
+    margin-top: 6px;
+  }
+  .add-guests:hover{background: rgba(245,194,74,0.08); border-color: var(--gold)}
+  .legal{
+    color: var(--text-3); font-size: 13.5px;
+    margin: 22px 0 18px; line-height: 1.55;
+  }
+  .legal a{color: var(--gold); font-weight: 700}
+  .legal a:hover{text-decoration: underline}
+  .submit{
+    appearance:none;
+    padding: 14px 32px; border-radius: 999px;
+    background: linear-gradient(180deg, var(--gold), var(--gold-2));
+    color: #1A1206;
+    font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    border: 0; cursor:pointer; font-family: var(--sans);
+    box-shadow: 0 8px 24px rgba(245,194,74,0.22), inset 0 1px 0 rgba(255,255,255,.45);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .submit:hover{transform:translateY(-1px); box-shadow: 0 14px 36px rgba(245,194,74,0.35)}
+
+  /* CONFIRMATION */
+  .confirm{display:none; max-width: 540px}
+  .confirm.active{display:block}
+  .confirm .ic-ok{
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(36, 162, 96, 0.18); color: #4FC889;
+    border: 1px solid rgba(36, 162, 96, 0.35);
+    display:grid; place-items:center; margin-bottom: 16px;
+  }
+  .confirm h3{
+    font-size: 22px; font-weight: 800; color: var(--cal-ink);
+    margin: 0 0 12px;
+  }
+  .confirm p{color: var(--cal-ink-2); font-size: 14.5px; line-height: 1.6; margin: 0 0 6px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background: var(--bg); border-top:1px solid var(--line); padding: clamp(40px, 5vw, 60px) 0 24px}
+  .ft-top{display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom: 36px; border-bottom: 1px solid var(--line)}
+  @media (max-width:800px){.ft-top{grid-template-columns:1fr 1fr}}
+  footer h4{font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color: var(--gold); margin:0 0 14px}
+  footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+  footer ul a{font-size:14px; color:var(--text-2)}
+  footer ul a:hover{color:var(--gold)}
+  .ft-logo img{height: 96px; width:auto; margin-left:-10px}
+  .ft-desc{color: var(--text-3); font-size:13.5px; max-width:38ch; margin-top:6px}
+  .ft-bot{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top: 24px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color: var(--text-4)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="4D Consulting">
+      <img src="assets/4d-logo.png" alt="4D Consulting" />
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="proposal-writing.html">Proposal Writing</a></li>
+        <li><a href="coaching.html">Coaching</a></li>
+        <li><a href="business-dev.html">Business Dev</a></li>
+      </ul>
+    </nav>
+    <a class="cta active" href="book-a-call.html">Book a Call</a>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="stage-inner">
+      <div class="booker" id="booker" data-step="pick">
+
+        <!-- LEFT PANE -->
+        <aside class="pane-left">
+          <button class="back-btn hidden" id="back-btn" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <div class="avatar">
+            <img src="assets/roland-avatar.jpg" alt="Roland Zonai" />
+          </div>
+          <div class="who">Roland Zonai</div>
+          <h1 class="title-meet">Online Meeting</h1>
+          <ul class="meta">
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span><strong>30 min</strong></span>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/></svg>
+              </span>
+              <span><strong>Web conferencing details provided upon confirmation.</strong></span>
+            </li>
+            <li id="meta-date" style="display:none">
+              <span class="ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+              </span>
+              <span id="meta-date-text"><strong></strong></span>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              </span>
+              <span><strong>Central European Time</strong></span>
+            </li>
+          </ul>
+          <div class="pane-foot">
+            <a href="#">Cookie settings</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </aside>
+
+        <!-- RIGHT PANE -->
+        <section class="pane-right">
+
+          <!-- STEP 1: Pick date & time -->
+          <div id="pane-pick">
+            <h2 class="h">Select a Date &amp; Time</h2>
+            <div class="cal-grid">
+              <div>
+                <div class="cal-head">
+                  <button class="cal-nav" id="prev-m" aria-label="Previous month">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <div class="month" id="month-label"></div>
+                  <button class="cal-nav solid" id="next-m" aria-label="Next month">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
+                <div class="dow">
+                  <div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div>
+                </div>
+                <div class="days" id="days"></div>
+
+                <div class="tz">
+                  <div class="l">Time zone</div>
+                  <div class="v">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                    Central European Time (<span id="tz-clock">17:20</span>)
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slots-col" id="slots-col">
+                <h3 id="slot-day-label"></h3>
+                <div class="slots" id="slots"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Details form -->
+          <div id="pane-form">
+            <h2 class="h">Enter Details</h2>
+            <form class="form active" id="book-form" novalidate>
+              <div class="field">
+                <label for="f-name">Name <span class="req">*</span></label>
+                <input id="f-name" name="name" type="text" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="req">*</span></label>
+                <input id="f-email" name="email" type="email" required autocomplete="email" />
+                <button type="button" class="add-guests" id="add-guests">Add Guests</button>
+              </div>
+              <div class="field" id="guests-wrap" style="display:none">
+                <label for="f-guests">Guest emails (comma-separated)</label>
+                <input id="f-guests" name="guests" type="text" placeholder="alice@example.com, bob@example.com" />
+              </div>
+              <div class="field">
+                <label for="f-notes">Please share anything that will help prepare for our meeting.</label>
+                <textarea id="f-notes" name="notes"></textarea>
+              </div>
+              <p class="legal">
+                By proceeding, you confirm that you have read and agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Notice</a>.
+              </p>
+              <button class="submit" type="submit">Schedule Event</button>
+            </form>
+          </div>
+
+          <!-- STEP 3: Confirmation -->
+          <div id="pane-done">
+            <div class="confirm active">
+              <div class="ic-ok" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <h3>You are scheduled.</h3>
+              <p>A calendar invitation has been sent to your email.</p>
+              <p id="confirm-when" style="margin-top:10px; font-weight:600; color: var(--text)"></p>
+              <p style="margin-top:18px">
+                <a href="index.html" style="color: var(--gold); font-weight:700">← Back to 4D Consulting</a>
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-logo">
+        <img src="assets/4d-logo.png" alt="4D Consulting" />
+        <p style="margin:0; color: var(--text-3); font-size:12px; letter-spacing:.18em; text-transform: uppercase;">Innovation Consulting</p>
+        <p class="ft-desc">A boutique innovation consultancy headquartered in Hungary. Led by Roland Zonai — Horizon Europe expert.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="proposal-writing.html">Proposal Writing</a></li>
+          <li><a href="coaching.html">Coaching</a></li>
+          <li><a href="business-dev.html">Business Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">About Roland</a></li>
+          <li><a href="index.html#testimonials">Clients</a></li>
+          <li><a href="book-a-call.html">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Data Protection Declaration</a></li>
+          <li><a href="https://eic.ec.europa.eu/system/files/2023-11/EIC-Board-CoC-2023_final.pdf" target="_blank" rel="noopener">EIC Code of Conduct</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div>© 2026 · 4D Consulting Kft.</div>
+      <div>Bridging DeepTech with DeepBusiness™</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Today is fixed for this demo: 15 May 2026 (Friday)
+  const today = new Date(2026, 4, 15);
+  // Display month — starts on May 2026
+  let viewYear = 2026, viewMonth = 4; // 0-indexed
+  let selectedDate = new Date(2026, 4, 21); // Thursday May 21
+  let selectedTime = null;
+  let confirmingSlot = null;
+
+  // Available weekdays: Mon, Tue, Wed, Thu, Fri (1..5)
+  // Booking horizon: only dates >= today + 3 days (i.e. May 18 onward)
+  // Specific blocked days (mimic the screenshot): May 19, 23, 24, 30, 31
+  const blockedDates = new Set(['2026-5-19', '2026-5-23', '2026-5-24', '2026-5-30', '2026-5-31']);
+  const earliestBook = new Date(2026, 4, 18);
+
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dayLong   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  const isWeekend = d => d.getDay() === 0 || d.getDay() === 6;
+  const isAvailable = d => {
+    if (d < earliestBook) return false;
+    if (d.getFullYear() !== viewYear || d.getMonth() !== viewMonth) return false;
+    if (isWeekend(d)) return false;
+    if (blockedDates.has(dayKey(d))) return false;
+    return true;
+  };
+
+  const slotsByDate = {
+    // Default time slots (CET) — used for any available day
+    default: ['16:00','16:30','17:00','17:30','19:00','19:30'],
+  };
+  const getSlotsFor = d => slotsByDate[dayKey(d)] || slotsByDate.default;
+
+  // RENDER CALENDAR
+  const monthLabel = document.getElementById('month-label');
+  const daysEl     = document.getElementById('days');
+  const prevBtn    = document.getElementById('prev-m');
+  const nextBtn    = document.getElementById('next-m');
+
+  function renderCal(){
+    monthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+    daysEl.innerHTML = '';
+    const first = new Date(viewYear, viewMonth, 1);
+    // Convert JS getDay (Sun=0) to Mon-first index (Mon=0)
+    const lead = (first.getDay() + 6) % 7;
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    for (let i=0; i<lead; i++){
+      const e = document.createElement('div'); e.className = 'day empty'; daysEl.appendChild(e);
+    }
+    for (let d=1; d<=daysInMonth; d++){
+      const date = new Date(viewYear, viewMonth, d);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day';
+      b.textContent = d;
+      if (date.getTime() === today.getTime()) b.classList.add('today');
+      if (isAvailable(date)) b.classList.add('available');
+      if (selectedDate && date.getTime() === selectedDate.getTime() && isAvailable(date)) b.classList.add('selected');
+      if (b.classList.contains('available')){
+        b.addEventListener('click', () => {
+          selectedDate = date;
+          confirmingSlot = null;
+          selectedTime = null;
+          renderCal();
+          renderSlots();
+        });
+      } else {
+        b.disabled = true;
+      }
+      daysEl.appendChild(b);
+    }
+    // Disable previous month if it's before today's month
+    const prevAllowed = (viewYear > today.getFullYear()) || (viewYear === today.getFullYear() && viewMonth > today.getMonth());
+    prevBtn.disabled = !prevAllowed;
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (prevBtn.disabled) return;
+    if (viewMonth === 0){ viewMonth = 11; viewYear--; } else viewMonth--;
+    renderCal();
+  });
+  nextBtn.addEventListener('click', () => {
+    if (viewMonth === 11){ viewMonth = 0; viewYear++; } else viewMonth++;
+    renderCal();
+  });
+
+  // RENDER SLOTS
+  const slotsEl    = document.getElementById('slots');
+  const slotLabel  = document.getElementById('slot-day-label');
+
+  function renderSlots(){
+    if (!selectedDate || !isAvailable(selectedDate)){
+      slotLabel.textContent = 'Select a date';
+      slotsEl.innerHTML = '<div class="empty-slots">Pick an available day on the calendar to see times.</div>';
+      return;
+    }
+    slotLabel.textContent = `${dayLong[selectedDate.getDay()]}, ${monthNames[selectedDate.getMonth()]} ${selectedDate.getDate()}`;
+    slotsEl.innerHTML = '';
+    const slots = getSlotsFor(selectedDate);
+    slots.forEach(t => {
+      if (confirmingSlot === t){
+        const row = document.createElement('div');
+        row.className = 'slots-row';
+        const a = document.createElement('button');
+        a.type = 'button'; a.className = 'slot confirming'; a.textContent = t;
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'slot next'; b.textContent = 'Next';
+        b.addEventListener('click', () => {
+          selectedTime = t;
+          showStep('form');
+        });
+        a.addEventListener('click', () => { confirmingSlot = null; renderSlots(); });
+        row.appendChild(a); row.appendChild(b);
+        slotsEl.appendChild(row);
+      } else {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'slot'; b.textContent = t;
+        b.addEventListener('click', () => { confirmingSlot = t; renderSlots(); });
+        slotsEl.appendChild(b);
+      }
+    });
+  }
+
+  // STEPS
+  const booker  = document.getElementById('booker');
+  const pickPane= document.getElementById('pane-pick');
+  const formPane= document.getElementById('pane-form');
+  const donePane= document.getElementById('pane-done');
+  const backBtn = document.getElementById('back-btn');
+  const metaDate= document.getElementById('meta-date');
+  const metaDateText = document.querySelector('#meta-date-text strong');
+
+  function showStep(step){
+    booker.dataset.step = step;
+    pickPane.style.display = step === 'pick' ? '' : 'none';
+    formPane.style.display = step === 'form' ? '' : 'none';
+    donePane.style.display = step === 'done' ? '' : 'none';
+    backBtn.classList.toggle('hidden', step !== 'form');
+    if (step === 'form' || step === 'done'){
+      const d = selectedDate;
+      const endMins = parseTime(selectedTime) + 30;
+      const endStr = fmtMins(endMins);
+      metaDate.style.display = '';
+      metaDateText.textContent = `${selectedTime} - ${endStr}, ${dayLong[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    } else {
+      metaDate.style.display = 'none';
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function parseTime(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
+  function fmtMins(m){ const h = Math.floor(m/60); const mm = m%60; return `${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}`; }
+
+  backBtn.addEventListener('click', () => {
+    confirmingSlot = selectedTime;
+    selectedTime = null;
+    showStep('pick');
+  });
+
+  // Add guests toggle
+  document.getElementById('add-guests').addEventListener('click', () => {
+    const w = document.getElementById('guests-wrap');
+    w.style.display = w.style.display === '' || w.style.display === 'none' ? '' : 'none';
+    if (w.style.display !== 'none') document.getElementById('f-guests').focus();
+  });
+
+  // Submit
+  document.getElementById('book-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) return;
+    document.getElementById('confirm-when').textContent =
+      `${selectedTime}, ${dayLong[selectedDate.getDay()]}, ${monthNames[selectedDate.getMonth()]} ${selectedDate.getDate()}, ${selectedDate.getFullYear()} (Central European Time)`;
+    showStep('done');
+  });
+
+  // Live clock for the time-zone footer
+  const tzClock = document.getElementById('tz-clock');
+  function tick(){
+    const d = new Date();
+    tzClock.textContent = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+  tick(); setInterval(tick, 30000);
+
+  // Initial render
+  renderCal();
+  renderSlots();
+  showStep('pick');
+})();
+</script>
+
+</body>
+</html>

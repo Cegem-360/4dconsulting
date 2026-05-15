@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>4D Consulting — Bridging DeepTech with DeepBusiness™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #0B1424;
+    --bg-2:      #0E1A2F;
+    --bg-3:      #131F36;
+    --bg-card:   #15233D;
+    --line:      rgba(255,255,255,0.08);
+    --line-2:    rgba(255,255,255,0.14);
+    --text:      #FFFFFF;
+    --text-2:    rgba(255,255,255,0.78);
+    --text-3:    rgba(255,255,255,0.55);
+    --text-4:    rgba(255,255,255,0.38);
+    --gold:      #E8B95C;
+    --gold-2:    #D4A24C;
+    --gold-3:    #BB8736;
+    --gold-soft: rgba(232,185,92,0.16);
+
+    --sans:   "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --script: "Allura", "Snell Roundhand", cursive;
+    --mono:   "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --maxw: 1240px;
+    --gut: clamp(20px, 4vw, 56px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background: var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* Tech-grid background pattern, used on dark sections */
+  .grid-bg{
+    position:relative; isolation:isolate;
+  }
+  .grid-bg::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1.5px),
+      linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.25) 100%);
+    background-size: 28px 28px, 100% 100%;
+    background-position: 0 0, 0 0;
+    pointer-events:none;
+  }
+  .grid-bg::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(232,185,92,0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 30%, rgba(46,98,168,0.10), transparent 70%);
+    pointer-events:none;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); position:relative}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background: rgba(11,20,36,0.78);
+    backdrop-filter: blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto;
+    padding: 16px var(--gut);
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .brand{display:flex; align-items:center; gap:12px}
+  .brand-mark{
+    width:38px; height:38px; position:relative;
+    display:grid; place-items:center;
+  }
+  .brand-mark svg{width:100%; height:100%}
+  .brand-name{
+    font-family:var(--script); font-size:28px; line-height:1;
+    background: linear-gradient(135deg, #F3D27B 0%, var(--gold) 35%, var(--gold-3) 75%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    letter-spacing:.01em; padding-bottom:4px;
+  }
+  .brand-name small{
+    display:block; font-family:var(--sans); font-weight:600;
+    font-size:9.5px; letter-spacing:.32em; color: var(--text-3);
+    -webkit-text-fill-color:var(--text-3); margin-top:-4px;
+  }
+  .nav ul{display:flex; gap:30px; list-style:none; margin:0; padding:0}
+  .nav ul a{
+    font-size:14px; font-weight:500; color:var(--text-2);
+    letter-spacing:.01em; transition: color .15s;
+  }
+  .nav ul a:hover{color:var(--gold)}
+  .nav .cta{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:999px;
+    background: linear-gradient(180deg, var(--gold) 0%, var(--gold-2) 100%);
+    color:#1A1206; font-size:13px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase;
+    box-shadow: 0 6px 20px rgba(232,185,92,0.22), inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .nav .cta:hover{transform:translateY(-1px); box-shadow: 0 10px 28px rgba(232,185,92,0.34), inset 0 1px 0 rgba(255,255,255,.5)}
+  @media (max-width: 880px){.nav ul{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 7vw, 90px);
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.15fr 1fr;
+    gap: clamp(28px, 5vw, 72px); align-items:center;
+  }
+  @media (max-width: 900px){.hero-grid{grid-template-columns:1fr}}
+  h1.display{
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(36px, 5.4vw, 64px);
+    line-height: 1.06; letter-spacing:-0.02em;
+    margin: 24px 0 22px; color:var(--text);
+    text-wrap: balance;
+  }
+  h1.display .gold{
+    background: linear-gradient(135deg, #F3D27B 0%, var(--gold) 40%, var(--gold-3) 90%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    padding-right: .08em;
+  }
+  .hero p.lede{
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height:1.55; max-width: 50ch;
+    color:var(--text-2); margin: 0 0 32px;
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size: 11.5px;
+    letter-spacing:.22em; text-transform:uppercase;
+    color: var(--gold);
+    display:inline-flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{
+    content:""; width:26px; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 14px 26px; border-radius:999px;
+    font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    transition: transform .15s, background .15s, box-shadow .15s, border-color .15s, color .15s;
+  }
+  .btn-gold{
+    background: linear-gradient(180deg, var(--gold) 0%, var(--gold-2) 100%);
+    color: #1A1206;
+    box-shadow: 0 8px 24px rgba(232,185,92,0.20), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .btn-gold:hover{transform:translateY(-1px); box-shadow: 0 14px 32px rgba(232,185,92,0.32), inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-ghost{
+    background: transparent; color: var(--text);
+    border:1px solid rgba(255,255,255,0.22);
+  }
+  .btn-ghost:hover{border-color: var(--gold); color: var(--gold)}
+
+  /* Hero portrait */
+  .portrait{
+    position:relative;
+    width: min(440px, 88%); aspect-ratio:1/1; margin-inline:auto;
+  }
+  .portrait .ring{
+    position:absolute; inset:0; border-radius:50%;
+    background:
+      conic-gradient(from 220deg, transparent 0deg, var(--gold) 60deg, transparent 140deg, var(--gold-3) 200deg, transparent 280deg),
+      radial-gradient(circle, rgba(232,185,92,.16), transparent 70%);
+    padding:2px;
+    -webkit-mask: radial-gradient(circle, transparent 64%, #000 65%, #000 100%);
+            mask: radial-gradient(circle, transparent 64%, #000 65%, #000 100%);
+  }
+  .portrait .photo-circle{
+    position:absolute; inset:0;
+    display:grid; place-items:center;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.55));
+  }
+  .portrait .photo-circle img{
+    width:100%; height:100%;
+    object-fit:contain;
+  }
+  .portrait .sig{
+    position:absolute; right: -6%; bottom: -2%;
+    font-family: var(--script); color: transparent;
+    background: linear-gradient(135deg, #F3D27B, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text;
+    font-size: clamp(56px, 6.5vw, 88px); line-height:1;
+    transform: rotate(-6deg);
+    text-shadow: none; pointer-events:none;
+    filter: drop-shadow(0 4px 12px rgba(232,185,92,0.25));
+  }
+  .portrait .sig small{
+    display:block; font-family:var(--sans); font-weight:600;
+    font-size:9px; letter-spacing:.36em; color: var(--text-3);
+    -webkit-text-fill-color:var(--text-3);
+    transform: rotate(0deg); margin-top:-4px; text-align:right;
+  }
+  @media (max-width:900px){.portrait .sig{right:8%; bottom:-6%}}
+
+  /* ---------- LOGO STRIP ---------- */
+  .logos{
+    background: var(--bg-2);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding: 22px 0;
+  }
+  .logos-label{
+    font-family:var(--sans); font-size:11px; font-weight:600;
+    letter-spacing:.22em; text-transform:uppercase; color: var(--text-3);
+    text-align:center; margin-bottom:14px;
+  }
+  .logos-row{
+    display:flex; gap: clamp(28px, 4vw, 56px); flex-wrap:wrap;
+    align-items:center; justify-content:center;
+  }
+  .logo-chip{
+    font-family: var(--sans); font-weight:700;
+    font-size: 17px; letter-spacing:.02em;
+    color: var(--text-2); opacity:.75;
+    transition: opacity .2s, color .2s;
+  }
+  .logo-chip:hover{opacity:1; color:var(--text)}
+  .logo-chip em{font-style: italic; color: var(--gold); font-weight: 600}
+
+  /* ---------- SECTION ---------- */
+  section{padding: clamp(56px, 7vw, 90px) 0; position:relative}
+  .section-eyebrow{
+    text-align:center;
+    font-family: var(--mono); font-size: 11.5px;
+    letter-spacing:.28em; text-transform:uppercase;
+    color: var(--gold); margin-bottom: 22px;
+  }
+  h2.title{
+    text-align:center;
+    font-family: var(--sans); font-weight:700;
+    font-size: clamp(30px, 4.2vw, 52px);
+    line-height: 1.1; letter-spacing:-0.015em;
+    margin: 0 auto; max-width: 22ch;
+    text-wrap: balance;
+  }
+  h2.title .gold{
+    background: linear-gradient(135deg, #F3D27B, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .title-sub{
+    text-align:center; color: var(--text-2);
+    max-width: 60ch; margin: 18px auto 0; font-size: 16px;
+    text-wrap:pretty;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{padding-top: clamp(40px, 5vw, 70px)}
+  .about-grid{
+    display:grid; grid-template-columns: 5fr 6fr;
+    gap: clamp(28px, 5vw, 72px); align-items:center;
+  }
+  @media (max-width: 900px){.about-grid{grid-template-columns:1fr}}
+  .about-photo{
+    position:relative; aspect-ratio: 1/1; max-width:520px; margin-inline:auto; width:100%;
+  }
+  .about-photo .circle{
+    position:absolute; inset:0;
+    border-radius: 16px; overflow:hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(232,185,92,0.18);
+    background: linear-gradient(135deg, rgba(46,98,168,0.18), rgba(232,185,92,0.06));
+  }
+  .about-photo .circle img{
+    width:100%; height:100%; object-fit:cover;
+  }
+  .about-body .led{
+    font-family:var(--script); font-size: clamp(28px, 3.4vw, 40px);
+    line-height:1;
+    background: linear-gradient(135deg, #F3D27B, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom: 8px;
+  }
+  .about-body h3{
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.1; letter-spacing:-0.012em;
+    margin: 6px 0 18px;
+    text-wrap: balance;
+  }
+  .about-body h3 .gold{color: var(--gold)}
+  .about-body p{color: var(--text-2); font-size:15.5px; margin:0 0 14px; max-width:62ch}
+  .creds{
+    margin-top:24px; padding-top:24px; border-top:1px solid var(--line);
+    display:grid; grid-template-columns: repeat(2,1fr); gap:14px 28px; list-style:none; padding-left:0;
+  }
+  .creds li{display:flex; align-items:baseline; gap:10px; font-size:14px; color:var(--text-2)}
+  .creds li::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--gold); flex:0 0 auto; transform:translateY(-1px)}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .stats-grid{
+    display:grid; grid-template-columns: repeat(5, 1fr) auto;
+    gap: 1px; background: var(--line);
+    border-radius:8px; overflow:hidden; max-width:1100px; margin: 40px auto 0;
+    border:1px solid var(--line);
+  }
+  @media (max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat{
+    background: var(--bg-2); padding: 28px 22px;
+    display:flex; flex-direction:column; gap:8px; min-height: 200px;
+  }
+  .stat .num{
+    font-family: var(--sans); font-weight:700;
+    font-size: clamp(34px, 4vw, 52px); line-height:1;
+    background: linear-gradient(135deg, #F3D27B, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    letter-spacing:-0.01em;
+  }
+  .stat .num small{font-size:.5em; vertical-align: .25em; margin-left: 2px}
+  .stat .lab{font-size:13px; color: var(--text-3); line-height:1.5; margin-top:auto}
+  .stat.eu{
+    background: var(--bg-2); display:grid; place-items:center; min-width: 90px;
+  }
+  .stat.eu .flag{
+    width:60px; height:42px; border-radius:4px;
+    background: #003399; position:relative;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .stat.eu .flag::before{
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(circle at 50% 50%, #FFCC00 1.6px, transparent 2px);
+    background-size: 13px 13px;
+    background-position: center;
+    -webkit-mask: radial-gradient(circle, #000 35%, transparent 36%);
+            mask: radial-gradient(circle, #000 35%, transparent 36%);
+  }
+  .stats-foot{
+    text-align:center; margin-top: 22px;
+    font-size: 12px; color: var(--text-3);
+  }
+  .stats-foot a{color: var(--gold); text-decoration: underline; text-underline-offset:3px}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    margin-top: clamp(40px, 6vw, 64px);
+    display:grid; grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+  }
+  @media (max-width: 900px){.services-grid{grid-template-columns:1fr}}
+  .svc-card{
+    background: var(--bg-3);
+    border:1px solid var(--line); border-radius: 12px;
+    padding: 22px;
+    display:flex; flex-direction:column; gap:18px;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .svc-card:hover{
+    transform: translateY(-4px);
+    border-color: rgba(232,185,92,0.4);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(232,185,92,0.15);
+  }
+  .svc-card .img{
+    aspect-ratio: 16/10; border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(46,98,168,0.4), rgba(232,185,92,0.10)),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 12px, transparent 12px 24px);
+    box-shadow: inset 0 0 0 1px var(--line);
+    position:relative;
+  }
+  .svc-card .img .tag{
+    position:absolute; left:12px; bottom:12px;
+    font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+    color: var(--text-2);
+    background: rgba(11,20,36,0.65); padding:5px 10px; border-radius:4px;
+    border:1px solid var(--line);
+  }
+  .svc-card .pillar{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing:.22em; text-transform:uppercase;
+    color: var(--gold);
+  }
+  .svc-card h3{
+    font-family:var(--sans); font-weight:700;
+    font-size: 22px; line-height:1.2; margin:0;
+    letter-spacing:-0.01em;
+  }
+  .svc-card p{color:var(--text-2); font-size:14.5px; margin:0; flex:1}
+  .svc-card a{
+    align-self:flex-start; margin-top: 6px;
+    font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    color: var(--gold);
+    display:inline-flex; align-items:center; gap:8px;
+    border-bottom: 1px solid rgba(232,185,92,0.4); padding-bottom: 4px;
+    transition: gap .15s, border-color .15s;
+  }
+  .svc-card a:hover{gap:14px; border-color: var(--gold)}
+
+  /* ---------- PROCESS FLOWCHART ---------- */
+  .process{background: var(--bg)}
+  .flow{
+    margin-top: clamp(40px, 6vw, 64px);
+    background: var(--bg-2);
+    border:1px solid var(--line); border-radius: 14px;
+    padding: clamp(20px, 3vw, 36px);
+    overflow:hidden;
+  }
+  .flow-stages{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 800px){.flow-stages{grid-template-columns: repeat(2, 1fr)}}
+  .stage{
+    background: var(--bg-3); border:1px solid var(--line); border-radius:10px;
+    padding: 16px 18px; position:relative;
+  }
+  .stage h4{
+    margin:0 0 4px; font-size:15px; font-weight:700;
+  }
+  .stage .trl{font-family:var(--mono); font-size:11px; color: var(--gold); letter-spacing:.16em}
+  .stage::after{
+    content:""; position:absolute; top:50%; right:-12px; transform: translateY(-50%);
+    width: 0; height: 0; border-left: 10px solid var(--line-2);
+    border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+  }
+  .stage:last-child::after{display:none}
+  @media (max-width:800px){.stage::after{display:none}}
+  .flow-bar{
+    border-radius:8px; padding: 14px 18px;
+    font-size:13.5px; font-weight: 600; color: var(--text);
+    margin-top: 8px; display:flex; align-items:center; gap:10px;
+  }
+  .flow-bar .key{
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    opacity:.8;
+  }
+  .flow-bar.b1{ background: linear-gradient(90deg, rgba(46,98,168,0.5), rgba(46,98,168,0.85)); width: 78%}
+  .flow-bar.b2{ background: linear-gradient(90deg, rgba(46,124,168,0.55), rgba(46,124,168,0.9)); width: 88%}
+  .flow-bar.b3{ background: linear-gradient(90deg, rgba(232,185,92,0.65), rgba(232,185,92,0.95)); color:#1A1206; width: 100%}
+  .flow-sub{
+    display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-top:12px;
+  }
+  @media (max-width:800px){.flow-sub{grid-template-columns:1fr}}
+  .flow-sub div{
+    background: rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:8px;
+    padding:12px 14px;
+  }
+  .flow-sub div b{display:block; font-size:11px; color:var(--gold); letter-spacing:.16em; text-transform:uppercase; margin-bottom: 4px}
+  .flow-sub div span{font-size:13.5px; color: var(--text-2)}
+
+  /* ---------- IMPACT (3 columns) ---------- */
+  .impact{background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .impact-grid{
+    margin-top: clamp(40px, 6vw, 64px);
+    display:grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+  }
+  @media (max-width:900px){.impact-grid{grid-template-columns:1fr}}
+  .impact-card{
+    background: var(--bg); border:1px solid var(--line); border-radius:12px;
+    padding: 28px;
+  }
+  .impact-card .icon{
+    width:42px; height:42px; border-radius:8px;
+    background: linear-gradient(135deg, var(--gold-soft), transparent);
+    border:1px solid var(--gold-soft);
+    display:grid; place-items:center;
+    color: var(--gold); font-family:var(--sans); font-weight:700; font-size:18px;
+    margin-bottom:18px;
+  }
+  .impact-card h4{
+    margin:0 0 12px; font-size: 17px; font-weight:700;
+  }
+  .impact-card .feat{margin: 12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:14px}
+  .impact-card .feat li{padding-top:14px; border-top:1px solid var(--line)}
+  .impact-card .feat li:first-child{border-top:0; padding-top:0}
+  .impact-card .feat b{display:block; font-weight:700; font-size:14px; color: var(--text); margin-bottom: 4px}
+  .impact-card .feat span{font-size:13.5px; color: var(--text-3); line-height:1.5}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials .t-card{
+    max-width: 760px; margin: clamp(40px, 6vw, 60px) auto 0;
+    background: var(--bg-2); border:1px solid var(--line); border-radius:14px;
+    padding: clamp(28px, 4vw, 44px);
+    position:relative;
+  }
+  .testimonials .quote{
+    font-family:var(--sans); font-weight:400;
+    font-size: clamp(18px, 1.8vw, 22px); line-height:1.5;
+    color: var(--text); margin:0 0 28px;
+    text-wrap: pretty;
+  }
+  .testimonials .quote::before{
+    content: "“"; font-family: var(--script);
+    color: var(--gold); font-size: 84px; line-height:.5; margin-right: 6px; vertical-align: -.2em;
+  }
+  .testimonials .who{
+    display:flex; align-items:center; gap:16px;
+    padding-top:24px; border-top:1px solid var(--line);
+  }
+  .testimonials .av{
+    width: 56px; height:56px; border-radius:50%;
+    background: linear-gradient(135deg, #2A3A57, #131F36);
+    border:1px solid rgba(232,185,92,0.5);
+    display:grid; place-items:center;
+    font-weight:700; color: var(--gold);
+    flex:0 0 auto;
+  }
+  .testimonials .who p{margin:0; font-size:14px}
+  .testimonials .who p strong{display:block; font-weight:700; color:var(--text)}
+  .testimonials .who p span{color: var(--text-3); font-size:13px}
+  .t-dots{
+    display:flex; gap:8px; justify-content:center; margin-top: 26px;
+  }
+  .t-dots button{
+    width:8px; height:8px; border-radius:50%; border:0;
+    background: var(--text-4); cursor:pointer; padding:0;
+    transition: background .2s, width .2s;
+  }
+  .t-dots button.active{background:var(--gold); width:24px; border-radius:4px}
+
+  /* ---------- BOOK ---------- */
+  .book{padding: clamp(56px, 7vw, 92px) 0; position:relative}
+  .book h2{margin-bottom: 18px}
+  .book p{color:var(--text-2); font-size:17px; max-width: 56ch; margin: 0 auto 28px; text-align:center}
+  .book .center{display:flex; justify-content:center; gap:12px; flex-wrap:wrap}
+  .book .photo-wrap{
+    margin: clamp(32px, 6vw, 56px) auto 0;
+    max-width: 420px; aspect-ratio: 599/670;
+    position:relative;
+    display:grid; place-items:center;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.55));
+  }
+  .book .photo-wrap img{
+    width:100%; height:100%; object-fit:contain;
+  }
+
+  /* ---------- BRIDGING BAND ---------- */
+  .bridge{
+    text-align:center; padding: clamp(48px, 6vw, 80px) 0;
+    border-top:1px solid var(--line); background: var(--bg-2);
+  }
+  .bridge h2{
+    font-family:var(--sans); font-weight:700;
+    font-size: clamp(28px, 4vw, 52px); margin: 0 0 18px;
+    letter-spacing:-0.015em;
+  }
+  .bridge h2 em{font-style: normal; background: linear-gradient(135deg, #F3D27B, var(--gold) 50%, var(--gold-3)); -webkit-background-clip:text; background-clip:text; color: transparent}
+  .bridge p{color: var(--text-3); font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin-bottom: 24px}
+  .bridge .social a{
+    display:inline-flex; align-items:center; justify-content:center;
+    width: 44px; height:44px; border-radius:50%;
+    border:1px solid var(--line-2); color: var(--text-2);
+    transition: border-color .15s, color .15s;
+  }
+  .bridge .social a:hover{border-color: var(--gold); color: var(--gold)}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--bg);
+    border-top:1px solid var(--line);
+    padding: clamp(48px, 6vw, 72px) 0 24px;
+  }
+  .ft-top{
+    display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap:36px; padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width:800px){.ft-top{grid-template-columns:1fr 1fr}}
+  footer h4{
+    font-family:var(--mono); font-size:11px; font-weight:500;
+    letter-spacing:.22em; text-transform:uppercase; color: var(--gold);
+    margin:0 0 14px;
+  }
+  footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+  footer ul a{font-size:14px; color:var(--text-2)}
+  footer ul a:hover{color:var(--gold)}
+  .ft-tag{
+    font-family:var(--script); font-size: 36px; line-height:1; margin: 14px 0 6px;
+    background: linear-gradient(135deg, #F3D27B, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .ft-desc{color: var(--text-3); font-size:13.5px; max-width:38ch; margin-top:8px}
+  .ft-bot{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    padding-top: 24px;
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em; color: var(--text-4);
+  }
+
+  /* ---------- helpers ---------- */
+  .center-block{text-align:center}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .reveal{animation: rise .9s cubic-bezier(.2,.7,.2,1) both}
+
+  /* ---------- IMAGE ANIMATIONS ---------- */
+  /* Scroll-reveal for images: fade + slight rise + scale */
+  .img-anim{
+    opacity: 0;
+    transform: translateY(28px) scale(.96);
+    transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1);
+    will-change: opacity, transform;
+  }
+  .img-anim.is-visible{
+    opacity: 1; transform: none;
+  }
+  /* Hero portrait breathing */
+  @keyframes float-soft{
+    0%, 100%{transform: translateY(0)}
+    50%    {transform: translateY(-8px)}
+  }
+  .portrait.float{animation: float-soft 7s ease-in-out infinite}
+
+  /* Slow ken-burns zoom for portrait blocks */
+  @keyframes ken-burns{
+    0%  {transform: scale(1)}
+    100%{transform: scale(1.06)}
+  }
+  .ken{
+    overflow: hidden;
+  }
+  .ken > img{
+    animation: ken-burns 18s ease-in-out infinite alternate;
+    transition: transform .6s ease;
+  }
+
+  /* Service-card image: subtle hover scale */
+  .svc-card .img{overflow:hidden}
+  .svc-card .img img{
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .svc-card:hover .img img{transform: scale(1.06)}
+
+  @media (prefers-reduced-motion: reduce){
+    .img-anim, .portrait.float, .ken > img{
+      animation: none !important; transition: none !important;
+      opacity:1 !important; transform:none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="4D Consulting">
+      <img src="assets/4d-logo.png" alt="4D Consulting" style="height:72px; width:auto; display:block;" />
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="proposal-writing.html">Proposal Writing</a></li>
+        <li><a href="coaching.html">Coaching</a></li>
+        <li><a href="business-dev.html">Business Dev</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="book-a-call.html">Book a Call</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero grid-bg">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">4D Consulting Kft. · Hungary</span>
+          <h1 class="display">We are <span class="gold">4D&nbsp;Consulting&nbsp;Kft.</span>,<br>a boutique Horizon Europe consultancy for exponential innovations.</h1>
+          <p class="lede">Secure your funding through futureproof innovation design. Led by Roland Zonai — former EU funding evaluator and EIC business coach.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#book">Book a Call</a>
+            <a class="btn btn-ghost" href="#about">About Roland</a>
+          </div>
+        </div>
+        <div class="reveal" style="animation-delay:.15s">
+          <div class="portrait float">
+            <div class="ring" aria-hidden="true"></div>
+            <div class="photo-circle img-anim">
+              <img src="assets/hero-portrait.webp" alt="Roland Zonai portrait" />
+            </div>
+            <div class="sig" aria-hidden="true">
+              Roland Zonai
+              <small>INNOVATION CONSULTING</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO STRIP -->
+  <section class="logos" aria-label="Selected deeptech clients">
+    <div class="wrap">
+      <div class="logos-label">Some deeptech startups we coached</div>
+      <div class="logos-row">
+        <span class="logo-chip">SENZO</span>
+        <span class="logo-chip">AK<em>SENSE</em></span>
+        <span class="logo-chip">SliBio&nbsp;Coating</span>
+        <span class="logo-chip">GENERA</span>
+        <span class="logo-chip">ANBIOME&nbsp;LABS</span>
+        <span class="logo-chip">ALOS</span>
+        <span class="logo-chip">EN-TECH&nbsp;ITALIA</span>
+        <span class="logo-chip">h-aero</span>
+        <span class="logo-chip">Cardiokol</span>
+        <span class="logo-chip">InnoBrain</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about grid-bg">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <div class="circle ken img-anim">
+            <img src="assets/about-portrait.png" alt="Roland Zonai pointing — innovation" />
+          </div>
+        </div>
+        <div class="about-body reveal" style="animation-delay:.1s">
+          <span class="eyebrow">About</span>
+          <div class="led">Led by Roland Zonai</div>
+          <h3>Enhance the business models around <span class="gold">your radical idea</span>.</h3>
+          <p>Roland redesigns your scalability and impact to be appealing to your future investors. He combines experience from all sides of the table — as a former EU funding evaluator, European Innovation Council business coach, innovation ecosystem builder, and entrepreneur — into a sparkling cocktail of insight that delivers futureproof business models and long-term impact.</p>
+          <p>He helps de-risk your solution by redesigning its delivery to the market — upgrading strategies with winning patterns aggregated from evaluating <strong>22,000 pages of business plans</strong> as a Horizon Europe expert evaluator.</p>
+          <ul class="creds">
+            <li>Horizon Europe expert evaluator</li>
+            <li>EIC certified business coach</li>
+            <li>Deeptech innovation strategist</li>
+            <li>Future-foresight practitioner</li>
+          </ul>
+          <div class="btn-row" style="margin-top:28px">
+            <a class="btn btn-gold" href="#book">Book a Call</a>
+            <a class="btn btn-ghost" href="#services">My Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="section-eyebrow">Track Record</div>
+      <h2 class="title">Apply winning business models from <span class="gold">100+ deeptech sub-sectors</span></h2>
+      <p class="title-sub">Roland helps de-risk your solution by redesigning its delivery to the market. Upgrade your strategy with winning business patterns aggregated from evaluating 22,000 pages of business plans during years as a Horizon Europe expert funding evaluator.</p>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="num">100<small>+</small></div>
+          <div class="lab">Applications evaluated under Horizon Europe funding programs.</div>
+        </div>
+        <div class="stat">
+          <div class="num">€100<small>M+</small></div>
+          <div class="lab">Total funding request of projects where Roland decided on EU funding allocation.</div>
+        </div>
+        <div class="stat">
+          <div class="num">20<small>+</small></div>
+          <div class="lab">Deeptech innovations coached with the official EIC methodology.</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.81<small>/5</small></div>
+          <div class="lab">Business development impact for coached SMEs through refined business models.</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.97<small>/5</small></div>
+          <div class="lab">Empowerment of coached SMEs for addressing their own challenges.</div>
+        </div>
+        <div class="stat eu" aria-label="European Union">
+          <div class="flag" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="stats-foot">* Detailed Horizon Europe coaching performance indicators available on the official <a href="https://eic.eismea.eu/coach-profile/nzonairo" target="_blank" rel="noopener">European Innovation Council Coach Profile</a>.</div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="grid-bg">
+    <div class="wrap">
+      <div class="section-eyebrow">Services</div>
+      <h2 class="title"><span class="gold">360°</span> Innovation Consulting</h2>
+      <p class="title-sub">Three interlocking pillars — funding, technology, business — designed to redesign your delivery to market and increase your fundraising success.</p>
+
+      <div class="services-grid">
+        <article class="svc-card" id="proposal">
+          <div class="img"><span class="tag">EU Proposal Writing</span></div>
+          <div class="pillar">I. Funding Pillar</div>
+          <h3>Horizon Europe Proposal Writing</h3>
+          <p>Redesign your technology, enhance its scalability, and bring "Exponential Impact" in the eyes of EU funding program evaluators.</p>
+          <a href="#proposal-detail">Proposal Writing →</a>
+        </article>
+        <article class="svc-card" id="coaching">
+          <div class="img" style="background: linear-gradient(135deg, rgba(122,168,232,0.35), rgba(232,185,92,0.10)), repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 12px, transparent 12px 24px);"><span class="tag">EIC Innovation Coaching</span></div>
+          <div class="pillar">II. Technology Pillar</div>
+          <h3>EIC* Innovation Coaching &amp; Exponential Impact Creation</h3>
+          <p>Redesign the technical aspects of your innovation through coaching that follows the official European Innovation Council methodology.</p>
+          <a href="#coaching-detail">Coaching →</a>
+        </article>
+        <article class="svc-card" id="business">
+          <div class="img" style="background: linear-gradient(135deg, rgba(82,148,210,0.35), rgba(232,185,92,0.10)), repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 12px, transparent 12px 24px);"><span class="tag">Business Strategy</span></div>
+          <div class="pillar">III. Business Pillar</div>
+          <h3>Business Strategy Design &amp; Future Foresight</h3>
+          <p>Understand current and future markets and develop a complex market-access strategy based on the EIC market-penetration model.</p>
+          <a href="#business-detail">Business Dev →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS / FLOWCHART -->
+  <section class="process">
+    <div class="wrap">
+      <div class="section-eyebrow">Process</div>
+      <h2 class="title">A <span class="gold">staged path</span> from idea to early-stage launch</h2>
+      <p class="title-sub">Engagements map to TRL stages — from ideation and prototyping to market launch and early post-launch operations.</p>
+
+      <div class="flow">
+        <div class="flow-stages">
+          <div class="stage"><div class="trl">TRL 1–3</div><h4>Ideation &amp; Prototyping</h4></div>
+          <div class="stage"><div class="trl">TRL 4–7</div><h4>Prototype Validation</h4></div>
+          <div class="stage"><div class="trl">TRL 8–9</div><h4>Market Launch</h4></div>
+          <div class="stage"><div class="trl">TRL 9</div><h4>Early Post Launch</h4></div>
+        </div>
+
+        <div class="flow-bar b1"><span class="key">I. Funding</span> Horizon Europe Proposal Writing</div>
+        <div class="flow-bar b2"><span class="key">II. Technology</span> EIC Innovation Coaching &amp; Exponential Impact Creation</div>
+        <div class="flow-bar b3"><span class="key">III. Business</span> Business Strategy &amp; Future Foresight</div>
+
+        <div class="flow-sub">
+          <div><b>Coaching focus</b><span>Innovation Concept Design</span></div>
+          <div><b>Coaching focus</b><span>Exponential Innovation Design</span></div>
+          <div><b>Coaching focus</b><span>Scalable Platform Architecture Design</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT (three columns) -->
+  <section class="impact">
+    <div class="wrap">
+      <div class="section-eyebrow">Impact</div>
+      <h2 class="title">Experience a different kind of <span class="gold">impact creation</span></h2>
+
+      <div class="impact-grid">
+        <div class="impact-card" id="proposal-detail">
+          <div class="icon">§</div>
+          <h4>via Proposal Writing</h4>
+          <ul class="feat">
+            <li>
+              <b>Insider experience</b>
+              <span>Insights from Roland's hands-on experience with winning multi-million euro Horizon Europe applications.</span>
+            </li>
+            <li>
+              <b>Design thinking with the eyes of the EU</b>
+              <span>We don't just convert your business plan into the EU format — we redesign your solution to be aligned with EU values and increase your fundraising success.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="impact-card" id="coaching-detail">
+          <div class="icon">⚛</div>
+          <h4>via Innovation Coaching</h4>
+          <ul class="feat">
+            <li>
+              <b>Certified innovation coaching</b>
+              <span>Redesign the technical aspects of your innovation through a coaching process that follows the official European Innovation Council methodology.</span>
+            </li>
+            <li>
+              <b>Exponential technology scoring</b>
+              <span>Evaluate your technology through a proprietary scoring method built from 100+ Horizon Europe applications.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="impact-card" id="business-detail">
+          <div class="icon">∞</div>
+          <h4>via Business Development</h4>
+          <ul class="feat">
+            <li>
+              <b>Design thinking with winning business models</b>
+              <span>Apply out-of-the-box business models and recombine strategies of successful Horizon EU projects. We identify weaknesses, offer cross-sectoral strategies, and enhance market access.</span>
+            </li>
+            <li>
+              <b>Innovation radar for futureproof models</b>
+              <span>Unlike traditional consultants, we don't only analyze market trends — we also create a tailored innovation radar.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials grid-bg">
+    <div class="wrap">
+      <div class="section-eyebrow">My Clients said</div>
+      <h2 class="title">Voices from the <span class="gold">deeptech</span> field</h2>
+
+      <div class="t-card" id="t-card">
+        <p class="quote" id="t-quote">Roland's approach is like a cheat sheet for proposal writing. Roland has seen hundreds of others responding to similar questions and knows what makes a good answer versus a bad one. This proposal writing saved us 50% of the time.</p>
+        <div class="who">
+          <div class="av" id="t-av">AR</div>
+          <p><strong id="t-name">Aron Rachamim</strong><span id="t-role">President &amp; COO · Senzo, Inc.</span></p>
+        </div>
+      </div>
+      <div class="t-dots" id="t-dots" role="tablist" aria-label="Select testimonial">
+        <button class="active" data-i="0" aria-label="Testimonial 1"></button>
+        <button data-i="1" aria-label="Testimonial 2"></button>
+        <button data-i="2" aria-label="Testimonial 3"></button>
+        <button data-i="3" aria-label="Testimonial 4"></button>
+        <button data-i="4" aria-label="Testimonial 5"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK A CALL -->
+  <section id="book" class="book grid-bg">
+    <div class="wrap">
+      <div class="section-eyebrow">Let's talk</div>
+      <h2 class="title">Let's Craft Your <span class="gold">DeepBusiness™</span> Approach</h2>
+      <p>Start your funding journey by forging a path to fuel your radical idea. Schedule a free call to understand how we can customize the DeepBusiness™ approach to your innovation.</p>
+      <div class="center">
+        <a class="btn btn-gold" href="book-a-call.html">Book a Call</a>
+        <a class="btn btn-ghost" href="mailto:hello@4d-consulting.com">Send a Message</a>
+      </div>
+      <div class="photo-wrap img-anim">
+        <img src="assets/book-portrait.webp" alt="Roland Zonai — book a call" />
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGING BAND -->
+  <section class="bridge">
+    <div class="wrap">
+      <h2>Bridging <em>DeepTech</em> with <em>DeepBusiness™</em>.</h2>
+      <p>Follow my work on social media</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/rolandzonai/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 18V10.34H5.67V18H8.34M7 9.18A1.56 1.56 0 1 0 7 6.06A1.56 1.56 0 0 0 7 9.18M18.34 18V13.85C18.34 11.51 16.95 10.33 15.07 10.33C13.79 10.33 13 11.03 12.62 11.62V10.34H10V18H12.62V14.11C12.62 13.06 13.31 12.45 14.17 12.45C15.05 12.45 15.7 12.95 15.7 14.11V18H18.34Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <span class="ft-tag">4D Consulting</span>
+        <p style="margin:0; color: var(--text-3); font-size:13px; letter-spacing:.18em; text-transform: uppercase;">Innovation Consulting</p>
+        <p class="ft-desc">A boutique innovation consultancy headquartered in Hungary. Led by Roland Zonai — Horizon Europe expert.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#proposal">Proposal Writing</a></li>
+          <li><a href="#coaching">Coaching</a></li>
+          <li><a href="#business">Business Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="#about">About Roland</a></li>
+          <li><a href="#testimonials">Clients</a></li>
+          <li><a href="#book">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Data Protection Declaration</a></li>
+          <li><a href="https://eic.ec.europa.eu/system/files/2023-11/EIC-Board-CoC-2023_final.pdf" target="_blank" rel="noopener">EIC Code of Conduct</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div>© 2026 · 4D Consulting Kft.</div>
+      <div>Bridging DeepTech with DeepBusiness™</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Testimonial rotator
+  const testimonials = [
+    {
+      q: "Roland's approach is like a cheat sheet for proposal writing. Roland has seen hundreds of others responding to similar questions and knows what makes a good answer versus a bad one. This proposal writing saved us 50% of the time.",
+      n: "Aron Rachamim", r: "President & COO · Senzo, Inc.", a: "AR"
+    },
+    {
+      q: "Due to the complex nature of the EIC Accelerator questions, Roland's guidance was beneficial to align everyone's minds and ensure understanding across the board. With Roland's help, it became possible to accomplish tasks that were previously invisible.",
+      n: "Prof. Slobodan Vukicevic", r: "Coordinator · OSTEOGROW, UniZg", a: "SV"
+    },
+    {
+      q: "Roland provided much greater clarity, helping us understand the questions better than what the original EIC explanations offered for those questions.",
+      n: "Dr. Asiye Karakullukçu", r: "CEO · Aksense Medical Biotechnology", a: "AK"
+    },
+    {
+      q: "Anyone who thought the EIC Accelerator process was simple will soon find out how complicated it truly is. Basically, I think Roland saved a couple of hundred hours of writing answers.",
+      n: "Igor Martinovic", r: "President · Anbiome Labs", a: "IM"
+    },
+    {
+      q: "The fact that Roland already knows the required resources and the number of people needed to work on the proposal development from our side was advantageous — especially for those who lack experience.",
+      n: "Rosa Anna Nastro", r: "Founder · EN-TECH Italia", a: "RN"
+    }
+  ];
+  const dots = document.querySelectorAll('#t-dots button');
+  const q = document.getElementById('t-quote');
+  const n = document.getElementById('t-name');
+  const r = document.getElementById('t-role');
+  const av = document.getElementById('t-av');
+  let idx = 0;
+  function setT(i){
+    idx = i;
+    q.textContent = testimonials[i].q;
+    n.textContent = testimonials[i].n;
+    r.textContent = testimonials[i].r;
+    av.textContent = testimonials[i].a;
+    dots.forEach((d,j)=>d.classList.toggle('active', j===i));
+  }
+  dots.forEach(d => d.addEventListener('click', e => setT(parseInt(d.dataset.i,10))));
+  setInterval(()=> setT((idx+1) % testimonials.length), 7000);
+
+  // Image scroll-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.img-anim').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

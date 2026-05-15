@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EIC Innovation Coaching — 4D Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #0B1424;
+    --bg-2:      #0E1A2F;
+    --bg-3:      #131F36;
+    --bg-card:   #15233D;
+    --line:      rgba(255,255,255,0.08);
+    --line-2:    rgba(255,255,255,0.14);
+    --text:      #FFFFFF;
+    --text-2:    rgba(255,255,255,0.78);
+    --text-3:    rgba(255,255,255,0.55);
+    --text-4:    rgba(255,255,255,0.38);
+    --gold:      #F5C24A;
+    --gold-2:    #E8B95C;
+    --gold-3:    #BB8736;
+    --gold-soft: rgba(245,194,74,0.16);
+    --blue:      #5BA8FF;
+    --blue-2:    #2E6FB8;
+
+    --sans:   "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --script: "Allura", "Snell Roundhand", cursive;
+    --mono:   "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --maxw: 1240px;
+    --gut: clamp(20px, 4vw, 56px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background: var(--bg); color:var(--text);
+    font-family:var(--sans); font-weight:400; font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .grid-bg{position:relative; isolation:isolate}
+  .grid-bg::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1.5px),
+      linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.25) 100%);
+    background-size: 28px 28px, 100% 100%;
+    pointer-events:none;
+  }
+  .grid-bg::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245,194,74,0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 30%, rgba(46,98,168,0.12), transparent 70%);
+    pointer-events:none;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); position:relative}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky; top:0; z-index:50; background: rgba(11,20,36,0.78); backdrop-filter: blur(12px); border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding: 14px var(--gut); display:flex; align-items:center; justify-content:space-between; gap:24px}
+  .brand img{height:72px; width:auto; display:block}
+  .nav ul{display:flex; gap:30px; list-style:none; margin:0; padding:0}
+  .nav ul a{font-size:14px; font-weight:500; color:var(--text-2); transition: color .15s}
+  .nav ul a:hover{color:var(--gold)}
+  .nav ul a.active{color:var(--gold)}
+  .nav .cta{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:999px; background: linear-gradient(180deg, var(--gold), var(--gold-2)); color:#1A1206; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; box-shadow: 0 6px 20px rgba(245,194,74,0.22), inset 0 1px 0 rgba(255,255,255,.4); transition: transform .15s}
+  .nav .cta:hover{transform:translateY(-1px)}
+  @media (max-width: 880px){.nav ul{display:none}}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{display:inline-flex; align-items:center; gap:10px; padding: 14px 26px; border-radius:8px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; transition: transform .15s, box-shadow .15s, border-color .15s, color .15s}
+  .btn-gold{background: linear-gradient(180deg, var(--gold), var(--gold-2)); color:#1A1206; box-shadow: 0 8px 24px rgba(245,194,74,0.20), inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-gold:hover{transform:translateY(-1px); box-shadow: 0 14px 36px rgba(245,194,74,0.35)}
+  .btn-ghost{color: var(--text-2); border: 1px solid var(--line-2); background: transparent}
+  .btn-ghost:hover{border-color: var(--gold); color: var(--gold)}
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:32px}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase; color: var(--gold)}
+
+  /* ---------- HERO ---------- */
+  .hero{padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 7vw, 80px); position:relative}
+  .hero-grid{
+    display:grid; grid-template-columns: 1.05fr 1fr;
+    gap: clamp(28px, 5vw, 60px); align-items:start;
+  }
+  @media (max-width: 980px){.hero-grid{grid-template-columns:1fr}}
+  h1.display{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.05; letter-spacing:-0.02em;
+    margin: 14px 0 22px;
+    text-wrap: balance;
+  }
+  h1.display .gold{
+    background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color: transparent;
+  }
+  .hero .bio{color: var(--text-2); font-size: 15px; line-height: 1.7; max-width: 52ch}
+  .hero .bio strong{color: var(--text)}
+
+  /* coaching areas panel (right side of hero) */
+  .areas-panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px;
+    position:relative;
+  }
+  .areas-panel .head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 4px 8px 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .areas-panel .head h3{
+    margin:0; font-family:var(--sans); font-weight:800;
+    font-size: 16px; letter-spacing:.04em; color: var(--text);
+  }
+  .areas-panel .head .pill-cta{
+    display:inline-flex; align-items:center; padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--gold), var(--gold-2));
+    color:#1A1206; font-size: 11px; font-weight: 800;
+    letter-spacing:.1em; text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(245,194,74,0.22), inset 0 1px 0 rgba(255,255,255,.45);
+    transition: transform .15s;
+  }
+  .areas-panel .head .pill-cta:hover{transform: translateY(-1px)}
+  .areas-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .areas-list a{
+    display:flex; align-items:center; gap: 14px;
+    padding: 12px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid transparent;
+    color: var(--text-2);
+    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
+  }
+  .areas-list a:hover{
+    background: rgba(245,194,74,0.06);
+    border-color: rgba(245,194,74,0.25);
+    color: var(--text);
+    transform: translateX(4px);
+  }
+  .areas-list .ic{
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--gold), var(--gold-3));
+    color: #1A1206;
+    display:grid; place-items:center; flex:0 0 auto;
+    font-size: 13px; font-weight: 800;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+  }
+
+  /* ---------- BENEFITS ---------- */
+  .benefits{padding: clamp(48px, 6vw, 80px) 0}
+  .benefits-grid{
+    display:grid; grid-template-columns: 1fr 1.4fr;
+    gap: clamp(28px, 5vw, 60px); align-items:start;
+  }
+  @media (max-width: 900px){.benefits-grid{grid-template-columns:1fr}}
+  .benefits h2{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(22px, 2.6vw, 32px);
+    letter-spacing:-0.01em; margin: 12px 0 0;
+    text-wrap: balance;
+  }
+  .benefits-list{
+    list-style:none; margin:0; padding:0;
+    display:flex; flex-direction:column; gap: 14px;
+  }
+  .benefits-list li{
+    display:flex; gap: 14px; color: var(--text-2);
+    font-size: 14.5px; line-height: 1.55;
+    padding-left: 0;
+  }
+  .benefits-list li::before{
+    content:""; flex:0 0 auto; margin-top: .42em;
+    width: 8px; height: 8px;
+    background: var(--gold); border-radius:2px;
+    transform: rotate(45deg);
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding: clamp(56px, 7vw, 90px) 0}
+  .process .head{text-align:center; max-width: 720px; margin: 0 auto 48px}
+  .process h2{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(26px, 3.2vw, 38px); letter-spacing:-0.015em; margin: 10px 0 14px;
+  }
+  .process .head p{color: var(--text-2); font-size: 15px; margin: 0; text-wrap: pretty}
+  .process-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    position:relative;
+  }
+  @media (max-width: 900px){.process-grid{grid-template-columns: 1fr}}
+  .process-card{
+    background: var(--bg); border:1px solid var(--line); border-radius: 14px;
+    padding: clamp(24px, 3vw, 32px);
+    position:relative; transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .process-card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(245,194,74,0.35);
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .process-card .num{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .26em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .process-card h3{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(20px, 2vw, 26px); letter-spacing:.04em; text-transform: uppercase;
+    margin: 6px 0 12px;
+  }
+  .process-card p{color: var(--text-2); font-size: 14px; line-height: 1.6; margin: 0}
+  .process-card .bignum{
+    position:absolute; right: 18px; top: 14px;
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(52px, 5.5vw, 72px);
+    color: rgba(245,194,74,0.10);
+    line-height:1; pointer-events:none;
+  }
+
+  /* ---------- AREA CARDS ---------- */
+  .areas{padding: clamp(56px, 7vw, 90px) 0}
+  .areas .head{text-align:center; max-width: 720px; margin: 0 auto 56px}
+  .areas h2{font-family: var(--sans); font-weight: 800; font-size: clamp(26px, 3.2vw, 38px); letter-spacing:-0.015em; margin: 10px 0 14px; text-wrap: balance}
+  .areas .head p{color: var(--text-2); font-size: 15px; margin: 0}
+  .area-card{
+    background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: clamp(28px, 4vw, 44px);
+    display:grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 44px);
+    align-items:start;
+    margin-bottom: 18px;
+    scroll-margin-top: 120px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .area-card:hover{
+    border-color: rgba(245,194,74,0.3);
+    box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  }
+  @media (max-width: 760px){.area-card{grid-template-columns: 1fr; padding: 24px}}
+  .area-card .badge{
+    width: 64px; height: 64px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--gold), var(--gold-3));
+    color: #1A1206;
+    display:grid; place-items:center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(245,194,74,.18);
+  }
+  .area-card .badge svg{width: 28px; height: 28px}
+  .area-card .body h3{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(20px, 2vw, 26px); letter-spacing:-0.01em;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+  .area-card .body > p{
+    color: var(--text-2); font-size: 14.5px; line-height: 1.7;
+    margin: 0 0 22px;
+    max-width: 62ch;
+  }
+  .area-card .val-label{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .26em;
+    text-transform: uppercase; color: var(--gold);
+    display:flex; align-items:center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .area-card .val-label::after{
+    content:""; flex:1; height:1px; background: linear-gradient(90deg, rgba(245,194,74,0.3), transparent);
+  }
+  .area-card ul{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 10px 24px;
+  }
+  @media (max-width: 760px){.area-card ul{grid-template-columns: 1fr}}
+  .area-card ul li{
+    color: var(--text-2); font-size: 13.5px; line-height: 1.55;
+    padding-left: 18px; position:relative;
+  }
+  .area-card ul li::before{
+    content:""; position:absolute; left:0; top:.55em;
+    width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+  }
+
+  /* ---------- EXPONENTIAL MODEL ---------- */
+  .exp-model{padding: clamp(56px, 7vw, 90px) 0; background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center}
+  .exp-model h2{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(22px, 2.6vw, 32px);
+    letter-spacing:.06em; text-transform: uppercase;
+    margin: 12px 0 36px;
+  }
+  .exp-model .wheel{
+    max-width: 920px; margin: 0 auto;
+    border-radius: 18px; overflow:hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(245,194,74,0.10);
+    background: #14253D;
+  }
+  .exp-model .wheel img{width:100%; height:auto; display:block}
+
+  /* ---------- CASE STUDY ---------- */
+  .case{padding: clamp(56px, 7vw, 90px) 0}
+  .case-card{
+    display:grid; grid-template-columns: 1fr 1.2fr;
+    background: linear-gradient(135deg, rgba(46,98,168,0.18), rgba(11,20,36,0.6));
+    border: 1px solid var(--line); border-radius: 18px;
+    overflow:hidden;
+  }
+  @media (max-width: 900px){.case-card{grid-template-columns:1fr}}
+  .case-card .img{
+    position:relative; min-height: 360px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(91,168,255,0.3), transparent 60%),
+      linear-gradient(135deg, #1E2D49, #0B1424);
+    overflow:hidden;
+  }
+  .case-card .img img{
+    width:100%; height:100%; object-fit:cover; object-position: center 20%;
+  }
+  .case-card .body{
+    padding: clamp(28px, 4vw, 44px);
+    display:flex; flex-direction:column; gap: 18px; justify-content:center;
+  }
+  .case-card .label{
+    display:inline-flex; align-self:flex-start;
+    font-family:var(--mono); font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold);
+    padding: 6px 12px; border:1px solid rgba(245,194,74,0.3); border-radius: 4px;
+  }
+  .case-card h3{
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -0.01em;
+    margin: 0; text-wrap: balance;
+  }
+  .case-card h3 .gold{
+    background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color: transparent;
+  }
+  .case-card p{color: var(--text-2); font-size: 14.5px; line-height: 1.7; margin: 0}
+
+  /* ---------- TESTI ---------- */
+  .testi{padding: clamp(56px, 7vw, 90px) 0; text-align:center}
+  .testi-card{
+    max-width: 760px; margin: 18px auto 0;
+    background: var(--bg-2); border:1px solid var(--line); border-radius: 14px;
+    padding: clamp(28px, 4vw, 44px);
+    position:relative;
+  }
+  .testi-card .quote{font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; color: var(--text); margin: 0 0 24px; text-wrap: pretty}
+  .testi-card .quote::before{content:"\201C"; position:absolute; left: 18px; top: 8px; font-family: var(--script); font-size: 80px; line-height:1; color: var(--gold-soft)}
+  .testi-card .who{display:flex; align-items:center; justify-content:center; gap: 14px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line)}
+  .testi-card .av{width: 44px; height:44px; border-radius:50%; background: linear-gradient(135deg, var(--blue-2), var(--blue)); color:#fff; font-weight:800; display:grid; place-items:center; font-size: 13px}
+  .testi-card .who p{margin:0; text-align:left}
+  .testi-card .who strong{display:block; font-weight: 700; font-size: 14.5px}
+  .testi-card .who span{font-size: 12px; color: var(--text-3)}
+
+  /* ---------- BRIDGE ---------- */
+  .bridge{text-align:center; padding: clamp(48px, 6vw, 80px) 0; border-top:1px solid var(--line); background: var(--bg-2)}
+  .bridge h2{font-family:var(--sans); font-weight:800; font-size: clamp(28px, 4vw, 52px); margin: 0 0 18px; letter-spacing:-0.015em}
+  .bridge h2 .blue{color: var(--blue)}
+  .bridge h2 .gold{background: linear-gradient(135deg, #F8D578, var(--gold) 50%, var(--gold-3)); -webkit-background-clip:text; background-clip:text; color: transparent}
+  .bridge p{color: var(--text-3); font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin-bottom: 24px}
+  .bridge .social a{display:inline-flex; align-items:center; justify-content:center; width: 44px; height:44px; border-radius:50%; border:1px solid var(--line-2); color: var(--text-2); transition: border-color .15s, color .15s}
+  .bridge .social a:hover{border-color: var(--gold); color: var(--gold)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background: var(--bg); border-top:1px solid var(--line); padding: clamp(40px, 5vw, 60px) 0 24px}
+  .ft-top{display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom: 36px; border-bottom: 1px solid var(--line)}
+  @media (max-width:800px){.ft-top{grid-template-columns:1fr 1fr}}
+  footer h4{font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color: var(--gold); margin:0 0 14px}
+  footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+  footer ul a{font-size:14px; color:var(--text-2)}
+  footer ul a:hover{color:var(--gold)}
+  .ft-logo img{height: 96px; width:auto; margin-left:-10px}
+  .ft-desc{color: var(--text-3); font-size:13.5px; max-width:38ch; margin-top:6px}
+  .ft-bot{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top: 24px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color: var(--text-4)}
+
+  /* anim */
+  .img-anim{opacity: 0; transform: translateY(28px) scale(.96); transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform}
+  .img-anim.is-visible{opacity: 1; transform: none}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .reveal{animation: rise .9s cubic-bezier(.2,.7,.2,1) both}
+  @media (prefers-reduced-motion: reduce){
+    .img-anim{animation: none !important; transition: none !important; opacity:1 !important; transform:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="4D Consulting">
+      <img src="assets/4d-logo.png" alt="4D Consulting" />
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="proposal-writing.html">Proposal Writing</a></li>
+        <li><a class="active" href="coaching.html">Coaching</a></li>
+        <li><a href="business-dev.html">Business Dev</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="book-a-call.html">Book a Call</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero grid-bg">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Coaching</span>
+          <h1 class="display">My EIC<sup style="font-size:.5em; vertical-align:super">®</sup> Innovation Coaching has <span class="gold">you covered.</span></h1>
+          <p class="bio">
+            <strong>Your innovation journey canvas with a sole goal?</strong> Build a robust, future-proof venture that wins funding and creates exponential impact. I coach across the 10 areas the EIC evaluators score on — from value proposition and marketable offer, all the way to financing, organisation and supply chain — so every dimension of your innovation is investor-ready.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="book-a-call.html">Book a Call</a>
+            <a class="btn btn-ghost" href="#process">The Coaching Process</a>
+          </div>
+        </div>
+
+        <aside class="areas-panel reveal" style="animation-delay:.15s">
+          <div class="head">
+            <h3>Coaching Areas</h3>
+            <a class="pill-cta" href="book-a-call.html">Book a Call</a>
+          </div>
+          <ul class="areas-list">
+            <li><a href="#value-prop"><span class="ic">01</span>Value Proposition</a></li>
+            <li><a href="#marketable-offer"><span class="ic">02</span>Development of Marketable Offer</a></li>
+            <li><a href="#market-readiness"><span class="ic">03</span>Go-to-Market — Market Readiness</a></li>
+            <li><a href="#commercialization"><span class="ic">04</span>Go-to-Market — Commercialization</a></li>
+            <li><a href="#people"><span class="ic">05</span>People</a></li>
+            <li><a href="#partnerships"><span class="ic">06</span>Partnerships</a></li>
+            <li><a href="#investors"><span class="ic">07</span>Find Investors</a></li>
+            <li><a href="#finance"><span class="ic">08</span>Finance</a></li>
+            <li><a href="#organization"><span class="ic">09</span>Organization</a></li>
+            <li><a href="#supply-chain"><span class="ic">10</span>Supply Chain</a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <div class="wrap">
+      <div class="benefits-grid">
+        <div>
+          <span class="eyebrow">Why this works</span>
+          <h2>Benefits of my EIC Innovation Coaching methodology</h2>
+        </div>
+        <ul class="benefits-list">
+          <li>Build credibility with EIC evaluators by mastering the same scorecard they apply.</li>
+          <li>Avoid years of trial-and-error — leverage patterns from 75+ Investment Readiness Reports.</li>
+          <li>Sharpen your value proposition into language a non-specialist investor will repeat back to you.</li>
+          <li>Identify weak points across all 10 dimensions before reviewers do.</li>
+          <li>Convert your deeptech vision into investable, exponential growth stories.</li>
+          <li>Get an external, founder-friendly ally who actually understands the technology.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACHING PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Methodology</span>
+        <h2>The Coaching Process</h2>
+        <p>A simple three-step rhythm — clarity first, then a strategic plan, then disciplined execution. Repeated across each of the 10 coaching areas.</p>
+      </div>
+      <div class="process-grid">
+        <article class="process-card">
+          <span class="bignum">01</span>
+          <span class="num">Step 1</span>
+          <h3>Assess</h3>
+          <p>We diagnose the current state of your venture across the EIC scorecard — surfacing strengths, blind spots, and the maturity of each pillar. You leave the session with a clear map of where you stand and what's blocking the next round of funding.</p>
+        </article>
+        <article class="process-card">
+          <span class="bignum">02</span>
+          <span class="num">Step 2</span>
+          <h3>Strategize</h3>
+          <p>We co-design a prioritised plan: which dimensions to deepen first, what proof points to gather, how to position the offer to investors and customers, and which milestones to hit before the next submission.</p>
+        </article>
+        <article class="process-card">
+          <span class="bignum">03</span>
+          <span class="num">Step 3</span>
+          <h3>Implement</h3>
+          <p>I stay alongside you as an active sparring partner — sharpening narratives, reviewing decks and contracts, opening doors to my network, and pressure-testing decisions until the venture is ready for the EIC panel.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACHING AREAS · DETAIL -->
+  <section class="areas">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Detail</span>
+        <h2>The 10 Coaching Areas</h2>
+        <p>Each area is a specific lens on your venture — and a specific evaluation criterion the EIC applies to your dossier.</p>
+      </div>
+
+      <article class="area-card" id="value-prop">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3 7 7 .8-5 5 1.4 7L12 18l-6.4 3.8L7 14 2 9.8 9 9z"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Value Proposition</h3>
+          <p>The crystallisation of why your innovation matters — to whom, against what alternatives, and at what gain. We rebuild it from first principles, stress-testing every claim against quantitative evidence and customer pain. The output: a one-paragraph value statement that holds up under hostile due-diligence and a value-canvas that traces every benefit to a measurable customer outcome.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Crystallise a unique value statement the entire team can repeat from memory.</li>
+            <li>Map the language of value to the language of the evaluator and the buyer.</li>
+            <li>Quantify the gain so investors see exponential, not incremental, upside.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="marketable-offer">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="14" rx="2"/>
+            <path d="M3 10h18M8 6V4M16 6V4"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Development of Marketable Offer</h3>
+          <p>Turn a working technology into a product or service a buyer can actually purchase. We design the offer architecture (configurations, tiers, pricing, contract structure), the proof of value (pilots, reference customers, certifications), and the activation path that converts interest into revenue.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Translate the tech into a clean, contract-ready offer with priced tiers.</li>
+            <li>Design pilots and references that double as evidence for evaluators.</li>
+            <li>Outline regulatory and certification pathways for deeptech sectors.</li>
+            <li>Develop a sales narrative that fits a 30-second elevator and a 90-page dossier.</li>
+            <li>De-risk the offer through staged commercial commitments.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="market-readiness">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18M3 12h18M5.5 5.5l13 13M5.5 18.5l13-13"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Go-to-Market — Market Readiness</h3>
+          <p>Before commercialisation, the market must be ready and the venture must be ready for the market. We size TAM/SAM/SOM with defensible methodology, segment the buyer personas, and pressure-test the timing of entry against regulation, infrastructure, and adoption curves.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Build a defensible market sizing investors and evaluators will accept.</li>
+            <li>Identify and validate the highest-leverage beachhead segment.</li>
+            <li>Establish proof of demand through Letters of Intent and pre-orders.</li>
+            <li>Map regulatory readiness, certifications, and entry timing.</li>
+            <li>Benchmark competition and articulate sustainable advantage.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="commercialization">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12l3-3 4 4 8-8 3 3"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Go-to-Market — Commercialization</h3>
+          <p>The engine that converts qualified leads into paying customers — and paying customers into evangelists. We design the sales motion (direct, channel, partnerships), the pricing architecture, and the unit economics that make growth investable.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Choose the sales motion that fits the buyer journey for your deeptech.</li>
+            <li>Set pricing and packaging that protects margin and signals premium.</li>
+            <li>Model unit economics: CAC, LTV, gross margin, payback period.</li>
+            <li>Build a partner channel strategy where direct sales would be too slow.</li>
+            <li>Forecast revenue with assumptions an investor will defend on your behalf.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="people">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="7" r="3"/><circle cx="17" cy="7" r="3"/>
+            <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/>
+            <path d="M14 15a4 4 0 0 1 4 4v2"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>People</h3>
+          <p>Investors fund teams, not just technologies. We audit the founder profile, advisory board, and key hires against the next 18 months of execution risk. Then we close the gaps deliberately — through hires, advisors, or coaching.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Map the founding-team profile against the EIC competence matrix.</li>
+            <li>Identify the critical-path hires that unlock the next milestone.</li>
+            <li>Recruit advisors who add credibility and open commercial doors.</li>
+            <li>Coach founders on leadership, story and investor presence.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="partnerships">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 11l-3 3-2-2"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Partnerships</h3>
+          <p>Strategic partnerships accelerate everything: distribution, technical validation, regulatory entry, talent. We design a deliberate partnership architecture — who, why, with what commercial logic — and we run the outreach.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Map the partnership types that unlock each phase of growth.</li>
+            <li>Identify and approach the right strategic and channel partners.</li>
+            <li>Structure commercial terms that protect IP and value capture.</li>
+            <li>Build a partner pipeline that signals momentum to investors.</li>
+            <li>Negotiate Letters of Intent and Memoranda of Understanding aligned with funding rounds.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="investors">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v10M9 10h6M9 14h6"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Find Investors</h3>
+          <p>Not every euro is the right euro. We build a deliberate investor map (VC, corporate, public co-investment), tailor the materials to each thesis, and run a disciplined process so the round closes on your timeline, not theirs.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Build an investor longlist aligned to stage, thesis and ticket size.</li>
+            <li>Refine the deck, data room and investor narrative.</li>
+            <li>Identify the right blend of grant + equity + venture debt.</li>
+            <li>Run the process: outreach, meetings, term-sheet negotiation.</li>
+            <li>Prep founders for due-diligence with mock panels.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="finance">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h6l3 8 4-16 3 8h4"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Finance</h3>
+          <p>The financial model is the operating system of the venture. We build a defensible 3-statement model, runway scenarios, sensitivity analyses, and capital-strategy options that survive scrutiny from EIC evaluators and institutional investors alike.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Build a clean 3-statement financial model with documented assumptions.</li>
+            <li>Run runway, milestone and scenario analyses across funding paths.</li>
+            <li>Define KPIs and reporting cadence aligned to investor expectations.</li>
+            <li>Structure the capital stack: grant, equity, venture debt.</li>
+            <li>Stress-test the model under hostile due-diligence questions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="organization">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="6" rx="1"/>
+            <rect x="3" y="14" width="8" height="6" rx="1"/>
+            <rect x="13" y="14" width="8" height="6" rx="1"/>
+            <path d="M12 10v4"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Organization</h3>
+          <p>An organisation chart is a forecast of execution. We design the structure, role definitions, governance and decision rights that make the company scalable rather than founder-bottlenecked — and document them in a form evaluators recognise.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Design the org chart for the next 18 months of growth, not just today.</li>
+            <li>Document governance, decision rights and reporting lines.</li>
+            <li>Establish the legal entity structure (IP, holding, subsidiaries).</li>
+            <li>Set up board composition aligned with investor expectations.</li>
+            <li>Define operating cadence: planning, reviews, retrospectives.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="area-card" id="supply-chain">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7l9-4 9 4-9 4-9-4z"/>
+            <path d="M3 7v10l9 4 9-4V7"/>
+            <path d="M12 11v10"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Supply Chain</h3>
+          <p>For deeptech and hardware, the supply chain is the venture. We model the bill-of-materials, the manufacturing path (prototype → pilot → scale), the supplier risk, and the contingency plans evaluators expect to see for any €10M+ ask.</p>
+          <div class="val-label">Values delivered by Roland</div>
+          <ul>
+            <li>Map the full BOM and supplier landscape across geographies.</li>
+            <li>Define the path from prototype, through pilot, to full-scale production.</li>
+            <li>Identify single-source risks and design redundancy.</li>
+            <li>Plan quality, traceability and certification pathways.</li>
+            <li>Model cost-down trajectory aligned with the financial plan.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPONENTIAL MODEL -->
+  <section class="exp-model">
+    <div class="wrap">
+      <span class="eyebrow">The Lens I Use</span>
+      <h2>Exponential Technology Model</h2>
+      <div class="wheel img-anim">
+        <img src="assets/exponential-tech-wheel.jpg" alt="Exponential Innovation Model — Risk Level, Innovation Type, Innovation Level, Market Focus, Disruptiveness, Modularity & Scalability, Platform Nature, Simplicity" />
+      </div>
+      <p style="max-width: 720px; margin: 28px auto 0; color: var(--text-2); font-size: 14.5px; line-height: 1.7">
+        Eight dimensions I score every deeptech venture on. Together they predict whether an innovation is incremental, sustaining, or genuinely exponential — and which interventions will move the needle most.
+      </p>
+    </div>
+  </section>
+
+  <!-- CASE STUDY -->
+  <section class="case">
+    <div class="wrap">
+      <article class="case-card">
+        <div class="img img-anim">
+          <img src="assets/case-study-roland.webp" alt="Roland Zonai — case study" />
+        </div>
+        <div class="body">
+          <span class="label">Case Study</span>
+          <h3>Unlocking innovation value: a case study on clarifying and validating your deeptech's <span class="gold">value proposition</span>.</h3>
+          <p>How a Horizon Europe applicant turned a dense technical pitch into a sharply-articulated investor narrative — and reached the EIC Accelerator interview round on the first attempt. Walks through the assessment, the strategy reset, and the implementation arc across four coaching sessions.</p>
+          <div>
+            <a class="btn btn-gold" href="book-a-call.html">Download the Case Study</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testi">
+    <div class="wrap">
+      <span class="eyebrow">Client Voice</span>
+      <div class="testi-card">
+        <p class="quote">The fact that Roland already knows the required resources and the number of people needed to work on the proposal development from our side was advantageous — especially for those who lack experience.</p>
+        <div class="who">
+          <div class="av">RN</div>
+          <p><strong>Rosa Anna Nastro</strong><span>Founder · EN-TECH Italia</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section class="bridge">
+    <div class="wrap">
+      <h2>Bridging <span class="blue">DeepTech</span> with <span class="gold">DeepBusiness™</span>.</h2>
+      <p>Follow my work on social media</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/rolandzonai/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 18V10.34H5.67V18H8.34M7 9.18A1.56 1.56 0 1 0 7 6.06A1.56 1.56 0 0 0 7 9.18M18.34 18V13.85C18.34 11.51 16.95 10.33 15.07 10.33C13.79 10.33 13 11.03 12.62 11.62V10.34H10V18H12.62V14.11C12.62 13.06 13.31 12.45 14.17 12.45C15.05 12.45 15.7 12.95 15.7 14.11V18H18.34Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-logo">
+        <img src="assets/4d-logo.png" alt="4D Consulting" />
+        <p style="margin:0; color: var(--text-3); font-size:12px; letter-spacing:.18em; text-transform: uppercase;">Innovation Consulting</p>
+        <p class="ft-desc">A boutique innovation consultancy headquartered in Hungary. Led by Roland Zonai — Horizon Europe expert.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="proposal-writing.html">Proposal Writing</a></li>
+          <li><a href="coaching.html">Coaching</a></li>
+          <li><a href="business-dev.html">Business Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">About Roland</a></li>
+          <li><a href="index.html#testimonials">Clients</a></li>
+          <li><a href="book-a-call.html">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Data Protection Declaration</a></li>
+          <li><a href="https://eic.ec.europa.eu/system/files/2023-11/EIC-Board-CoC-2023_final.pdf" target="_blank" rel="noopener">EIC Code of Conduct</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div>© 2026 · 4D Consulting Kft.</div>
+      <div>Bridging DeepTech with DeepBusiness™</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.img-anim').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
